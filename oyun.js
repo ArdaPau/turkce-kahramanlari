@@ -89,6 +89,7 @@ function acilis() {
       <label for="ad">Senin adın ne?</label>
       <input id="ad" maxlength="20" autocomplete="off" required>
       <button class="dugme">Yola çık</button>
+      <a class="geri-baglanti" href="index.html">Derslere dön</a>
     </form>`, "acilis");
   ekran.querySelector("form").addEventListener("submit", e => {
     e.preventDefault();
@@ -115,6 +116,7 @@ function harita() {
       <span>${kayit.puan} puan</span>
       <span>${seri} günlük seri</span>
       <button class="ince" id="karne">Karnem</button>
+      <a class="ince" href="index.html">Dersler</a>
     </header>
     ${harfler()}
     ${siradaki < 0 ? `<button class="dugme belge-ac" id="belge">Belgeni al</button>` : ""}

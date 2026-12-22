@@ -6,6 +6,12 @@ const { BECERILER, TEMALAR } = require("./icerik.js");
 assert.equal(TEMALAR.map(t => t.harf).join(""), "ANADİLİM");
 assert(fs.existsSync("img/hoca.webp") && fs.existsSync("img/sozyutan.webp"));
 
+for (const ders of require("./dersler.js")) {
+  for (const dosya of [ders.sayfa, ders.resim, ders.sahneResmi].filter(Boolean)) {
+    assert(fs.existsSync(dosya), `${ders.ad}: ${dosya} bulunamadı`);
+  }
+}
+
 let sayi = 0;
 for (const tema of TEMALAR) {
   assert(fs.existsSync(`img/${tema.kahraman.resim}.webp`), `${tema.kahraman.ad}: resim yok`);

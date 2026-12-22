@@ -2,7 +2,13 @@
 
 3. sınıf Türkçe dersi için ilerlemeli öğrenme oyunu. Sözyutan adlı canavar **ANA DİLİM** sözünün sekiz harfini yutmuş. Öğrenci, sekiz önemli isimle birlikte soruları cevaplayıp harfleri geri alır.
 
-## Nasıl oynanır?
+## Ana sayfa
+
+`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Fare bir karakterin üzerine gelince ortalık kararır, sahne ışığı yanar ve karakter öne çıkar. Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
+
+**Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun.
+
+## Türkçe oyunu nasıl oynanır?
 
 1. Haritadan bir durak seçilir ve kahramanın kısa tanıtımı okunur.
 2. Soru doğru cevaplanınca nişan alınır ve Sözyutan'a harf atılır.
@@ -34,6 +40,9 @@ Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Program�
 
 ## Dosyalar
 
+- `index.html`, `ana.js`, `ana.css`: ana sayfa
+- `dersler.js`: ana sayfadaki derslerin listesi
+- `turkce.html`: Türkçe oyunu
 - `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir.
 - `oyun.js`: harita, düello, karne ve belge
 - `stil.css`: görünüm

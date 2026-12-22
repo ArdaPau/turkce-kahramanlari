@@ -12,25 +12,41 @@
 </head>
 <body>
   <main>
-    <div class="dekor" aria-hidden="true">
-      <svg class="manzara" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
-        <circle cx="1260" cy="262" r="104" fill="#fff3c9" opacity=".6"/><circle cx="1260" cy="262" r="72" fill="#ffd45e"/>
-        <g fill="#fff"><path d="M250 250a42 42 0 0 1 78-22 56 56 0 0 1 104 14 36 36 0 0 1 4 72H262a33 33 0 0 1-12-64z"/><path opacity=".8" transform="translate(-90 125)" d="M1010 150a28 28 0 0 1 52-15 38 38 0 0 1 70 10 24 24 0 0 1 2 48h-116a22 22 0 0 1-8-43z"/></g>
-        <path fill="#a9dcd6" d="M0 420Q190 250 400 390T820 370T1230 385T1600 330V600H0z"/>
-        <path fill="#8fd0a4" d="M0 480Q260 360 560 465T1100 450T1600 440V600H0z"/>
-        <path fill="#7cc46a" d="M0 540Q330 455 760 535T1600 510V600H0z"/>
-      </svg>
-      <div class="zemin"></div>
-      <svg class="perde" viewBox="0 0 200 800" preserveAspectRatio="none"><path fill="#b3263a" d="M0 0H200Q190 330 62 520Q96 660 84 800H0z"/><path fill="#8f1b30" d="M40 0H70Q72 330 26 515Q46 660 40 800H20Q26 640 12 515Q42 300 40 0zM112 0H144Q140 330 46 517Q72 660 66 800H56Q58 650 36 517Q112 320 112 0z"/><path fill="#ffc83d" d="M0 500Q36 526 68 506L64 532Q34 550 0 526z"/></svg>
-      <svg class="perde sag" viewBox="0 0 200 800" preserveAspectRatio="none"><path fill="#b3263a" d="M0 0H200Q190 330 62 520Q96 660 84 800H0z"/><path fill="#8f1b30" d="M40 0H70Q72 330 26 515Q46 660 40 800H20Q26 640 12 515Q42 300 40 0zM112 0H144Q140 330 46 517Q72 660 66 800H56Q58 650 36 517Q112 320 112 0z"/><path fill="#ffc83d" d="M0 500Q36 526 68 506L64 532Q34 550 0 526z"/></svg>
-      <div class="sacak"></div>
+    <div class="ust">
+      <strong>3. Sınıf Kahramanları</strong>
+      <nav><a href="#nasil">Nasıl oynanır?</a><a href="#kahramanlar">Kahramanlar</a><a href="#buyukler">Öğretmenler ve veliler</a></nav>
+      <a id="basla" class="dugme" hidden></a>
     </div>
     <header>
       <h1>Bugün hangi kahramanla öğreneceksin?</h1>
       <p id="karsilama"></p>
-      <a id="basla" hidden></a>
     </header>
     <ul id="dersler"></ul>
+
+    <section id="nasil">
+      <h2>Türkçe dersi nasıl oynanır?</h2>
+      <p>Sözyutan adlı canavar sekiz harfi yuttu. Harfleri geri almak senin görevin!</p>
+      <ol>
+        <li><img src="img/yunus.webp" alt=""><h3>Kahramanını tanı</h3><p>Haritadan bir durak seç, kahramanın kim olduğunu oku.</p></li>
+        <li><img src="img/sozyutan.webp" alt=""><h3>Sözyutan'ı yen</h3><p>Soruyu doğru cevapla, nişan al ve harfi fırlat.</p></li>
+        <li><img src="img/hoca.webp" alt=""><h3>Yanılmaktan korkma</h3><p>Nasreddin Hoca konuyu açıklar, soru sonra yine gelir.</p></li>
+      </ol>
+    </section>
+
+    <section id="kahramanlar">
+      <h2>Türkçe dersinde seni bekleyen kahramanlar</h2>
+      <ul id="kadro"></ul>
+    </section>
+
+    <section id="buyukler">
+      <h2>Öğretmenler ve veliler için</h2>
+      <div>
+        <p><b>Karne.</b> Türkçe dersindeki karne, öğrencinin hangi beceride ne kadar başarılı olduğunu gösterir ve yazdırılabilir. Yalnızca ilk denemeler sayılır.</p>
+        <p><b>Müfredat.</b> Türkçe soruları MEB İlkokul Türkçe Dersi Öğretim Programı ile karşılaştırılarak hazırlandı. Sorular ve metinler bu proje için yazıldı, MEB onayı yoktur.</p>
+        <p><b>Gizlilik.</b> Üyelik yok. Öğrencinin adı ve ilerlemesi yalnızca kullandığı tarayıcıda saklanır.</p>
+      </div>
+    </section>
+    <footer>3. sınıflar için bir okul grup projesi</footer>
     <div class="karanlik"></div>
   </main>
   <noscript>Bu site için tarayıcıda JavaScript açık olmalı.</noscript>

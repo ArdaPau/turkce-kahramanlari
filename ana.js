@@ -29,7 +29,6 @@ liste.innerHTML = DERSLER.map(d => {
   const etiket = d.sayfa ? `a href="${d.sayfa}"` : `button type="button" aria-disabled="true"`;
   return `<li class="ders" style="--renk:${d.renk}">
     <div class="isik"></div>
-    <div class="podyum"></div>
     ${d.bayrak ? BAYRAK : ""}
     <div class="figur">
       ${d.resim ? `<img class="durus" src="${d.resim}" alt=""><img class="durus poz" src="${d.sahneResmi || d.resim}" alt="">` : golge(d)}
@@ -37,12 +36,15 @@ liste.innerHTML = DERSLER.map(d => {
     ${d.esyalar.map((e, i) => `<span class="esya e${i}" aria-hidden="true">${ESYA[e] || `<b>${e}</b>`}</span>`).join("")}
     <div class="tanitim">
       <strong>${d.kahraman || d.ad}</strong>
-      <p>${d.tanitim || "Bu dersin kahramanı yakında sahneye çıkacak."}</p>
+      <p>${d.tanitim || "Bu dersin kahramanı yakında burada olacak."}</p>
       ${d.sayfa ? "<em>Derse girmek için tıkla</em>" : ""}
     </div>
     <${etiket} class="alan"><span><b>${d.ad}</b><small></small></span></${d.sayfa ? "a" : "button"}>
   </li>`;
 }).join("");
+
+document.getElementById("kadro").innerHTML = TEMALAR.map(({ ad, renk, kahraman }) =>
+  `<li style="--renk:${renk}"><img src="img/${kahraman.resim}.webp" alt="" loading="lazy"><h3>${kahraman.ad}</h3><p>${ad}</p></li>`).join("");
 
 let aktif = null;
 function sahneyeAl(ders) {
@@ -89,7 +91,7 @@ function durumuGoster() {
     !oneri ? "Bir kahraman seç ve başla."
     : bitti ? `${d.ad} dersinin bütün duraklarını bitirdin.`
     : i?.biten ? `${d.ad} dersinde ${i.toplam - i.biten} durak kaldı.`
-    : `${d.kahraman || d.ad} sahnede seni bekliyor.`);
+    : `${d.kahraman || d.ad} seni bekliyor.`);
   const basla = document.getElementById("basla");
   basla.hidden = !oneri;
   if (oneri) {

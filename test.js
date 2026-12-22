@@ -8,6 +8,7 @@ assert.equal(TEMALAR.map(t => t.harf).join(""), "ANADİLİM");
 assert(fs.existsSync("img/hoca.webp") && fs.existsSync("img/sozyutan.webp"));
 
 for (const ders of require("./dersler.js")) {
+  assert(!ders.bilgi || fs.readFileSync("index.html", "utf8").includes(`<template id="${ders.bilgi}">`), `${ders.ad}: ${ders.bilgi} bulunamadı`);
   for (const dosya of [ders.sayfa, ders.resim, ders.sahneResmi].filter(Boolean)) {
     assert(fs.existsSync(dosya), `${ders.ad}: ${dosya} bulunamadı`);
   }

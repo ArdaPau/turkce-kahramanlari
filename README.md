@@ -4,9 +4,9 @@
 
 ## Ana sayfa
 
-`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Üstte site başlığı, ortada her ders için bir sütun, altta oyunun anlatımı ve öğretmen bilgileri yer alır. Karakterin altındaki tabelada dersin durumu yazar: açık olmayan derslerde "Yakında", yarım kalan derste biten durak sayısı. Üstteki düğme öğrenciyi doğrudan açık derse, kaldığı yere götürür. Fare bir karakterin üzerine gelince karakter zıplayıp biraz öne çıkar, poz değiştirir ve sütunu genişler. Türkçede karakterin arkasına üç fırça darbesiyle Türk bayrağı çizilir. Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
+`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Bir karaktere tıklanınca zıplayıp öne çıkar, sütunu genişler ve altta yalnızca o dersin bilgileri açılır. Türkçede arkasına üç fırça darbesiyle Türk bayrağı çizilir. Karaktere yeniden tıklamak ya da "Başla" düğmesi, fırça darbeli bir geçişle dersi başlatır. Ödev verilen dersin karakterinin arkasında hafif bir ışık yanar (`dersler.js` içinde `odev: true`). Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
 
-**Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun. İlerleme de görünsün isterseniz `ilerleme` alanını Türkçedeki örneğe bakarak ekleyin.
+**Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun. İlerleme de görünsün isterseniz `ilerleme` alanını Türkçedeki örneğe bakarak ekleyin. Ders seçilince altta çıkacak bilgileri `index.html` içinde bir `<template>` olarak yazıp adını `bilgi` alanına girin.
 
 ## Türkçe oyunu nasıl oynanır?
 
@@ -41,6 +41,7 @@ Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Program�
 ## Dosyalar
 
 - `index.html`, `ana.js`, `ana.css`: ana sayfa
+- `gecis.js`, `gecis.css`: sayfalar arası fırça geçişi
 - `dersler.js`: ana sayfadaki derslerin listesi
 - `turkce.html`: Türkçe oyunu
 - `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir.

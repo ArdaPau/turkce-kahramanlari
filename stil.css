@@ -32,17 +32,6 @@ button:disabled { cursor: not-allowed; }
 .ince { border: 2px solid var(--cizgi); border-radius: 14px; background: #fff; padding: .4rem 1rem; font-weight: 700; }
 
 a.ince { color: inherit; text-decoration: none; }
-.geri-baglanti { color: var(--soluk); font-weight: 700; text-align: center; }
-
-/* Açılış */
-.acilis {
-  min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 2rem; padding: 1.5rem; flex-wrap: wrap;
-  background: linear-gradient(var(--gok) 70%, var(--cimen) 70%);
-}
-.acilis-hoca { height: min(440px, 45vh); }
-.acilis-kutu { max-width: 430px; background: #fff; border-radius: 28px; padding: 2rem; display: grid; gap: .8rem; }
-.acilis-kutu label { font-weight: 700; }
-.acilis-kutu input { width: 100%; border: 3px solid var(--cizgi); border-radius: 14px; padding: .6rem .9rem; font-size: 1.25rem; }
 
 /* Harita */
 .harita { max-width: 760px; margin: auto; padding: 0 1rem 4rem; }
@@ -53,6 +42,7 @@ a.ince { color: inherit; text-decoration: none; }
 .ust strong { font-size: 1.3rem; margin-right: auto; }
 .harfler { display: flex; justify-content: center; gap: .35rem; margin: .8rem 0 1.4rem; }
 .harfler i { width: .9rem; }
+.gorev { text-align: center; font-weight: 700; margin-bottom: 1.4rem; }
 .harf {
   width: 2.6rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 11px;
   border: 3px dashed #7fa9c4; font-weight: 800; font-size: 1.5rem; line-height: 1;
@@ -176,7 +166,6 @@ td .cubuk > span { min-width: 90px; }
 td .cubuk > span i { background: var(--cimen-koyu); }
 .kagit footer { display: flex; justify-content: space-between; margin-top: .6rem; }
 .belge { text-align: center; border: 10px solid var(--sari); }
-.isim { font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--kirmizi); overflow-wrap: anywhere; }
 .kadro { background: var(--gok); border-radius: 18px; padding: .8rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; }
 .kadro img { height: 105px; }
 
@@ -198,7 +187,6 @@ td .cubuk > span i { background: var(--cimen-koyu); }
   .cevap.sec, .cevap.dinle { grid-template-columns: 1fr; }
   .hoca img { height: 95px; }
   .kagit { padding: 1.2rem; }
-  .isim { font-size: 2.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print {

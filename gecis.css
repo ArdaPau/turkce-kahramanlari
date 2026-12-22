@@ -1,0 +1,7 @@
+.gecis { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+.darbe { position: absolute; left: -20vw; width: 140vw; height: 42%; top: -4%; fill: var(--renk); }
+.darbe:nth-child(2) { top: 30%; fill: color-mix(in srgb, var(--renk) 86%, #1c2b50); }
+.darbe:nth-child(3) { top: 63%; }
+.gecis-orta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; }
+.gecis-orta img { height: min(48vh, 90vw); }
+.gecis-orta p { margin: 0; color: #fff; font: 800 clamp(1.8rem, 5vw, 3.2rem)/1.1 "Baloo 2", "Trebuchet MS", sans-serif; text-align: center; }

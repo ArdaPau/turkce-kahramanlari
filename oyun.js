@@ -6,7 +6,7 @@ const ekran = document.getElementById("ekran");
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- Kayıt ----------
-const BOS_KAYIT = { ad: "", puan: 0, yildiz: {}, beceri: {}, seri: 0, sonGun: "" };
+const BOS_KAYIT = { puan: 0, yildiz: {}, beceri: {}, seri: 0, sonGun: "" };
 let kayit = { ...BOS_KAYIT };
 try {
   kayit = { ...BOS_KAYIT, ...JSON.parse(localStorage.getItem(KAYIT_ADI)) };
@@ -79,26 +79,6 @@ function goster(html, sinif) {
 }
 const tikla = (secici, is) => ekran.querySelectorAll(secici).forEach(e => e.addEventListener("click", () => is(e)));
 
-// ---------- Açılış ----------
-function acilis() {
-  goster(`
-    <img class="acilis-hoca" src="img/hoca.webp" alt="Nasreddin Hoca">
-    <form class="acilis-kutu">
-      <h1>Türkçe Kahramanları</h1>
-      <p>Sözyutan adlı canavar, <b>ANA DİLİM</b> sözünün sekiz harfini yuttu. Sekiz büyük kahraman harfleri geri almak için seni bekliyor.</p>
-      <label for="ad">Senin adın ne?</label>
-      <input id="ad" maxlength="20" autocomplete="off" required>
-      <button class="dugme">Yola çık</button>
-      <a class="geri-baglanti" href="index.html">Derslere dön</a>
-    </form>`, "acilis");
-  ekran.querySelector("form").addEventListener("submit", e => {
-    e.preventDefault();
-    const ad = ekran.querySelector("#ad").value.trim();
-    if (!ad) return;
-    kayit.ad = ad; kaydet(); harita();
-  });
-}
-
 // ---------- Harita ----------
 function harfler() {
   const kutu = (t, i) => `<span class="harf ${temaBitti(i) ? "acik" : ""}" style="--renk:${t.renk}">${temaBitti(i) ? t.harf : ""}</span>`;
@@ -112,13 +92,14 @@ function harita() {
   const seri = kayit.sonGun >= gun(-1) ? kayit.seri : 0;
   goster(`
     <header class="ust">
-      <strong>${kacis(kayit.ad)}</strong>
+      <strong>Türkçe</strong>
       <span>${kayit.puan} puan</span>
       <span>${seri} günlük seri</span>
       <button class="ince" id="karne">Karnem</button>
       <a class="ince" href="index.html">Dersler</a>
     </header>
     ${harfler()}
+    ${siradaki === 0 ? `<p class="gorev">Sözyutan bu sekiz harfi yuttu. Durakları bitir, harfleri geri al!</p>` : ""}
     ${siradaki < 0 ? `<button class="dugme belge-ac" id="belge">Belgeni al</button>` : ""}
     <main class="yol">
       ${TEMALAR.map((tema, t) => {
@@ -423,7 +404,7 @@ function karne() {
   }).join("");
   goster(`
     <article class="kagit">
-      <h1>${kacis(kayit.ad)} - Türkçe karnesi</h1>
+      <h1>Türkçe karnesi</h1>
       <p>${new Date().toLocaleDateString("tr-TR")} · ${kayit.puan} puan · ${TEMALAR.filter((_, i) => temaBitti(i)).length}/8 tema tamamlandı</p>
       <div class="tablo"><table>
         <thead><tr><th>Beceri</th><th>MEB kodu</th><th>Başarı</th><th>Doğru</th><th>Durum</th></tr></thead>
@@ -444,7 +425,6 @@ function belge() {
     <article class="kagit belge">
       ${harfler()}
       <h1>Türkçe Kahramanı Belgesi</h1>
-      <p class="isim">${kacis(kayit.ad)}</p>
       <p>Sekiz kahramanla birlikte Sözyutan'ı yendi ve <b>ANA DİLİM</b> sözünün bütün harflerini kurtardı.</p>
       <div class="kadro">${TEMALAR.map(t => `<img src="img/${t.kahraman.resim}.webp" alt="${t.kahraman.ad}">`).join("")}</div>
       <p>${new Date().toLocaleDateString("tr-TR")} · ${kayit.puan} puan</p>
@@ -457,4 +437,4 @@ function belge() {
   tikla("#yazdir", () => print());
 }
 
-kayit.ad ? harita() : acilis();
+harita();

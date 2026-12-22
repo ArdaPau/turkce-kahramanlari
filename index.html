@@ -9,22 +9,36 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="ana.css">
+  <link rel="stylesheet" href="gecis.css">
+  <script src="gecis.js"></script>
 </head>
 <body>
   <main>
     <div class="ust">
       <strong>3. Sınıf Kahramanları</strong>
-      <nav><a href="#nasil">Nasıl oynanır?</a><a href="#kahramanlar">Kahramanlar</a><a href="#buyukler">Öğretmenler ve veliler</a></nav>
-      <a id="basla" class="dugme" hidden></a>
+      <nav><a href="#buyukler">Öğretmenler ve veliler</a></nav>
     </div>
     <header>
-      <h1>Bugün hangi kahramanla öğreneceksin?</h1>
-      <p id="karsilama" aria-live="polite"></p>
+      <h1>Bugün hangi değerimizle öğreneceksin?</h1>
+      <p>Değerlerimiz keşfedilmeyi bekliyor</p>
     </header>
     <ul id="dersler"></ul>
 
+    <div id="bilgi" aria-live="polite"></div>
+
+    <section id="buyukler">
+      <h2>Öğretmenler ve veliler için</h2>
+      <div>
+        <p><b>Ödev.</b> Ödev verilen dersin kahramanı arkasındaki ışıkla parlar.</p>
+        <p><b>Gizlilik.</b> Üyelik yok, isim sorulmaz. İlerleme yalnızca kullanılan tarayıcıda saklanır.</p>
+      </div>
+    </section>
+    <footer>3. sınıflar için bir okul grup projesi</footer>
+  </main>
+  <!-- Ders bilgileri: yalnızca o ders seçilince gösterilir. Kendi dersin için bir template ekle, id'sini dersler.js'deki "bilgi" alanına yaz. -->
+  <template id="bilgi-turkce">
     <section id="nasil">
-      <h2>Türkçe dersi nasıl oynanır?</h2>
+      <h2>Nasıl oynanır?</h2>
       <p>Sözyutan adlı canavar sekiz harfi yuttu. Harfleri geri almak senin görevin!</p>
       <ol>
         <li><img src="img/yunus.webp" alt=""><h3>Kahramanını tanı</h3><p>Haritadan bir durak seç, kahramanın kim olduğunu oku.</p></li>
@@ -34,20 +48,14 @@
     </section>
 
     <section id="kahramanlar">
-      <h2>Türkçe dersinde seni bekleyen kahramanlar</h2>
+      <h2>Yolda tanışacağın kahramanlar</h2>
       <ul id="kadro"></ul>
     </section>
 
-    <section id="buyukler">
-      <h2>Öğretmenler ve veliler için</h2>
-      <div>
-        <p><b>Karne.</b> Türkçe dersindeki karne, öğrencinin hangi beceride ne kadar başarılı olduğunu gösterir ve yazdırılabilir. Yalnızca ilk denemeler sayılır.</p>
-        <p><b>Müfredat.</b> Türkçe soruları MEB İlkokul Türkçe Dersi Öğretim Programı ile karşılaştırılarak hazırlandı. Sorular ve metinler bu proje için yazıldı, MEB onayı yoktur.</p>
-        <p><b>Gizlilik.</b> Üyelik yok. Öğrencinin adı ve ilerlemesi yalnızca kullandığı tarayıcıda saklanır.</p>
-      </div>
+    <section id="not">
+      <p><b>Öğretmene not.</b> Karnem sayfası, öğrencinin hangi beceride ne kadar başarılı olduğunu gösterir ve yazdırılabilir. Yalnızca ilk denemeler sayılır. Sorular MEB İlkokul Türkçe Dersi Öğretim Programı ile karşılaştırılarak hazırlandı. Sorular ve metinler bu proje için yazıldı, MEB onayı yoktur.</p>
     </section>
-    <footer>3. sınıflar için bir okul grup projesi</footer>
-  </main>
+  </template>
   <noscript>Bu site için tarayıcıda JavaScript açık olmalı.</noscript>
   <script src="icerik.js"></script>
   <script src="dersler.js"></script>

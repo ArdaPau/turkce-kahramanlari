@@ -13,15 +13,16 @@ main { position: relative; overflow: hidden; }
 .ust nav a { color: inherit; text-decoration: none; font-weight: 700; padding: .5rem 0; }
 .ust nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .dugme {
+  border: 0; font: inherit; cursor: pointer;
   border-radius: 14px; padding: .45rem 1.2rem; background: #ffc83d; box-shadow: 0 4px 0 #d89a12;
   color: inherit; text-decoration: none; font-weight: 800;
 }
 .dugme:hover { background: #ffd45e; }
 .dugme:active { transform: translateY(3px); box-shadow: 0 1px 0 #d89a12; }
-.ust a:focus-visible { outline: 4px solid var(--lacivert); outline-offset: 3px; }
+.dugme:focus-visible, .ust a:focus-visible { outline: 4px solid var(--lacivert); outline-offset: 3px; }
 header { padding: 1.2rem var(--yan) 1.4rem; text-align: center; background: #bfe6f7; }
 h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800; text-wrap: balance; }
-#karsilama { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflow-wrap: anywhere; text-wrap: balance; }
+header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflow-wrap: anywhere; text-wrap: balance; }
 
 /* Ortadaki karakterler: her ders kendi renginde bir sütun, aralarında çizgi. Seçilen sütun biraz genişler. */
 #dersler { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; background: #fff; border-block: 5px solid #fff; }
@@ -36,7 +37,6 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
   position: absolute; inset: 0; z-index: 5; display: grid; align-items: end; justify-items: center; pointer-events: auto;
   border: 0; background: none; font: inherit; color: inherit; text-decoration: none; cursor: pointer; outline: none;
 }
-.ders > .alan[aria-disabled] { cursor: default; }
 .alan span {
   display: grid; justify-items: center; margin-bottom: 1rem; padding: .3rem .9rem; min-width: calc(var(--en) * .78);
   background: #fff; border-radius: 12px; line-height: 1.2; white-space: nowrap;
@@ -44,8 +44,8 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
 }
 .alan b { font-weight: 800; font-size: clamp(1rem, 1.4vw, 1.3rem); }
 .alan small { font-weight: 700; font-size: .95rem; color: #56658a; transition: color .2s; }
-.alan:not([aria-disabled]) span { box-shadow: 0 5px 0 color-mix(in srgb, var(--renk) 80%, #000); }
-.alan:not([aria-disabled]) small { color: #b3263a; }
+.acik .alan span { box-shadow: 0 5px 0 color-mix(in srgb, var(--renk) 80%, #000); }
+.acik .alan small { color: #b3263a; }
 .alan:focus-visible span { outline: 4px solid var(--lacivert); outline-offset: 3px; }
 
 .figur {
@@ -57,6 +57,13 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
 .durus { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .12s .2s; }
 .durus text { fill: #ffffffd9; font-weight: 800; text-anchor: middle; }
 .poz { opacity: 0; }
+
+/* Ödev verilen dersin karakteri arkasındaki ışıkla belli olur. */
+.odev-isigi {
+  position: absolute; inset: 0; transition: opacity .3s; animation: isilti 2.8s infinite ease-in-out;
+  background: radial-gradient(circle at 50% calc(1.8rem + var(--boy) * .31), #fffbe0 calc(var(--boy) * .3), #ffe98ad9 calc(var(--boy) * .4), #ffe98a00 calc(var(--boy) * .58));
+}
+.aktif .odev-isigi { opacity: 0; animation: none; }
 
 /* Bayrak: maskedeki kıllar sırayla çizilir. Seçim bitince önce solar, sonra başa sarılır. */
 .bayrak { position: absolute; z-index: 1; top: .5rem; left: 50%; width: var(--bay); translate: -50% 0; opacity: 0; transition: opacity .2s; }
@@ -73,8 +80,8 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
 .aktif .govde { animation: zipla .62s, selam 2.6s .8s infinite ease-in-out; }
 .aktif .poz { opacity: 1; }
 .aktif .durus:not(.poz, :only-child) { opacity: 0; }
-.aktif .alan:not([aria-disabled]) span { background: var(--renk); color: #fff; }
-.aktif .alan:not([aria-disabled]) small { color: #fff; }
+.aktif.acik .alan span { background: var(--renk); color: #fff; }
+.aktif.acik .alan small { color: #fff; }
 .aktif.bayrakli .figur { transform: translateX(calc(var(--bay) * -.24)) scale(1.07); }
 .aktif.bayrakli .alan span { transform: translateX(calc(var(--bay) * -.24)); }
 .aktif .bayrak { opacity: 1; transition-duration: .01s; animation: dalga 4s 1.4s infinite ease-in-out; }
@@ -94,6 +101,7 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
 .bayrakli .e2 { --x: calc(var(--bay) * .37); --r: 4deg; }
 .bayrakli :is(.e3, .e4, .e5) { display: none; }
 
+@keyframes isilti { 50% { opacity: .55; } }
 @keyframes gel { from { translate: 0 40%; opacity: 0; } }
 @keyframes nefes { 50% { transform: scale(1.008, .985); } }
 @keyframes zipla {
@@ -106,6 +114,18 @@ h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); line-height: 1.1; font-weight: 800
 @keyframes selam { 30% { transform: rotate(-1.6deg); } 70% { transform: rotate(1.6deg) scale(1.005, .99); } }
 @keyframes suzul { 50% { transform: translateY(-7px); } }
 @keyframes dalga { 50% { transform: perspective(800px) rotateY(7deg) skewY(1deg); } }
+
+/* Seçilen dersin bilgisi */
+#bilgi > * { animation: acil .5s .12s cubic-bezier(.2, .8, .3, 1) backwards; }
+#bilgi > :nth-child(2) { animation-delay: .24s; }
+#bilgi > :nth-child(n+3) { animation-delay: .36s; }
+.tanitim { padding-block: 1.6rem; background: color-mix(in srgb, var(--renk) 14%, #fff); }
+.tanitim > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.tanitim > div > div { flex: 1 1 260px; }
+.tanitim .dugme { font-weight: 800; font-size: 1.35rem; padding: .6rem 1.8rem; }
+#not { padding-block: 1.6rem; }
+#not p { max-width: 1180px; }
+@keyframes acil { from { opacity: 0; transform: translateY(24px); } }
 
 /* Sitenin kalanı */
 section { padding: clamp(2.5rem, 6vw, 4.5rem) var(--yan); }
@@ -120,14 +140,13 @@ section ul, section ol { list-style: none; display: grid; gap: 1.6rem; margin-to
 #kahramanlar { background: #fff0c4; }
 #kadro { grid-template-columns: repeat(4, 1fr); text-align: center; }
 #kadro img { display: block; width: 100%; height: 190px; object-fit: contain; padding-top: 1rem; border-radius: 22px; background: color-mix(in srgb, var(--renk) 30%, #fff); margin-bottom: .6rem; }
-#buyukler div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 2.4rem; margin-top: 1.2rem; }
+#buyukler { background: #eef4fa; }
+#buyukler div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2.4rem; margin-top: 1.2rem; }
 #buyukler b { display: block; font-size: 1.25rem; font-weight: 800; }
 footer { padding: 1.4rem var(--yan); background: var(--lacivert); color: #fff; text-align: center; }
 
-@media (max-width: 1100px) { #karsilama { min-height: 2.8em; } }
 @media (max-width: 820px) {
   :root { --boy: min(20vh, 31vw); --pod: 4.8rem; }
-  .ust nav { display: none; }
   .ust { gap: .4rem .8rem; justify-content: center; }
   .ust strong { font-size: 1.1rem; }
   .dugme { font-size: 1rem; padding: .4rem .9rem; }
@@ -140,5 +159,5 @@ footer { padding: 1.4rem var(--yan); background: var(--lacivert); color: #fff; t
   .alan b { font-size: clamp(.8rem, 3.9vw, 1.1rem); }
   .alan small { font-size: .85rem; }
 }
-@media (max-width: 480px) { #karsilama { min-height: 4.2em; } .ust strong { margin-right: 0; } }
+@media (max-width: 480px) { .ust strong { margin-right: 0; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }

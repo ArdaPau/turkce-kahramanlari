@@ -42,75 +42,79 @@ const golge = d => `<svg class="durus" viewBox="0 0 530 822" aria-hidden="true">
 
 const liste = document.getElementById("dersler");
 liste.innerHTML = DERSLER.map((d, no) => {
-  const etiket = d.sayfa ? `a href="${d.sayfa}"` : `button type="button" aria-disabled="true"`;
-  return `<li class="ders${d.bayrak ? " bayrakli" : ""}" style="--renk:${d.renk};--no:${no}">
+  return `<li class="ders${d.bayrak ? " bayrakli" : ""}${d.sayfa ? " acik" : ""}" style="--renk:${d.renk};--no:${no}">
+    ${d.odev ? '<i class="odev-isigi"></i>' : ""}
     ${d.bayrak ? bayrak(no) : ""}
     ${d.esyalar.map((e, i) => `<span class="esya e${i}" style="--i:${i}" aria-hidden="true">${ESYA[e] || `<b>${e}</b>`}</span>`).join("")}
     <div class="figur"><div class="govde">
       ${d.resim ? `<img class="durus" src="${d.resim}" alt=""><img class="durus poz" src="${d.sahneResmi || d.resim}" alt="">` : golge(d)}
     </div></div>
-    <${etiket} class="alan"><span><b>${d.ad}</b><small></small></span></${d.sayfa ? "a" : "button"}>
+    <button type="button" class="alan" aria-pressed="false"><span><b>${d.ad}</b><small></small></span></button>
   </li>`;
 }).join("");
 
-document.getElementById("kadro").innerHTML = TEMALAR.map(({ ad, renk, kahraman }) =>
-  `<li style="--renk:${renk}"><img src="img/${kahraman.resim}.webp" alt="" loading="lazy"><h3>${kahraman.ad}</h3><p>${ad}</p></li>`).join("");
+const bilgi = document.getElementById("bilgi");
+let aktif = null, secimAni = 0;
 
-const karsilama = document.getElementById("karsilama");
-let aktif = null, selam = "";
-function sec(ders) {
-  if (ders === aktif) return;
-  aktif?.classList.remove("aktif");
-  aktif = ders;
-  aktif?.classList.add("aktif");
-  liste.classList.toggle("secim", !!aktif);
-  const d = DERSLER[[...liste.children].indexOf(aktif)];
-  karsilama.textContent = d ? `${d.kahraman || d.ad}: ${d.tanitim || "Bu dersin kahramanı yakında burada olacak."}` : selam;
-}
-
-for (const ders of liste.children) {
-  const alan = ders.querySelector(".alan");
-  let ilkDokunus = false;
-  alan.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") sec(ders); });
-  alan.addEventListener("pointerleave", e => { if (e.pointerType !== "touch" && aktif === ders) sec(null); });
-  // Dokunmatikte fare yoktur: ilk dokunuş karakteri seçer, ikincisi derse girer.
-  alan.addEventListener("pointerdown", e => { ilkDokunus = e.pointerType === "touch" && aktif !== ders; });
-  alan.addEventListener("click", e => {
-    if (ilkDokunus) { e.preventDefault(); sec(ders); }
-    ilkDokunus = false;
-  });
-  alan.addEventListener("focus", () => { if (alan.matches(":focus-visible") && !ilkDokunus) sec(ders); });
-  alan.addEventListener("blur", () => { if (aktif === ders) sec(null); });
-}
-document.addEventListener("pointerdown", e => { if (!e.target.closest(".alan")) sec(null); });
-
-// Tabelalardaki durum yazıları, karşılama ve başla düğmesi kayıtlı ilerlemeye göre değişir.
 function ilerlemeOku(d) {
   try { return d.ilerleme?.() || null; } catch { return null; /* kayıt yok veya bozuk */ }
 }
-function durumuGoster() {
-  const durumlar = DERSLER.map(d => ({ d, i: ilerlemeOku(d) }));
-  durumlar.forEach(({ d, i }, n) => {
-    liste.children[n].querySelector("small").textContent =
-      !d.sayfa ? "Yakında" : !i?.biten ? "Başla" : i.biten < i.toplam ? `${i.biten}/${i.toplam} durak` : "Tamamlandı";
+// Tabelada durum yazar, seçili derste ise ne olacağı: Başla, Devam et.
+function tabelalariYaz() {
+  DERSLER.forEach((d, n) => {
+    const i = ilerlemeOku(d), li = liste.children[n];
+    const bitti = i && i.biten >= i.toplam;
+    li.querySelector("small").textContent =
+      !d.sayfa ? "Yakında"
+      : li === aktif ? (bitti ? "Tekrar oyna" : i?.biten ? "Devam et" : "Başla")
+      : d.odev ? "Ödevin var"
+      : bitti ? "Tamamlandı" : i?.biten ? `${i.biten}/${i.toplam} durak` : "Hazır";
   });
-  const acik = durumlar.filter(({ d }) => d.sayfa);
-  // Yarım kalan ders öne çıkar. Hiç yoksa ve tek ders açıksa o önerilir, yoksa seçim öğrencinindir.
-  const oneri = acik.find(({ i }) => i?.biten && i.biten < i.toplam) || (acik.length === 1 ? acik[0] : null);
-  const ad = durumlar.find(({ i }) => i?.ad)?.i.ad;
-  const { d, i } = oneri || {};
-  const bitti = i && i.biten >= i.toplam;
-  selam = karsilama.textContent = (ad ? `Merhaba ${ad}! ` : "") + (
-    !oneri ? "Bir kahraman seç ve başla."
-    : bitti ? `${d.ad} dersinin bütün duraklarını bitirdin.`
-    : i?.biten ? `${d.ad} dersinde ${i.toplam - i.biten} durak kaldı.`
-    : `${d.kahraman || d.ad} seni bekliyor.`);
-  const basla = document.getElementById("basla");
-  basla.hidden = !oneri;
-  if (oneri) {
-    basla.href = d.sayfa;
-    basla.textContent = `${d.ad} dersi${bitti ? "ni aç" : i?.biten ? "ne devam et" : "ne başla"}`;
-  }
 }
+
+function bilgiGoster(d) {
+  if (!d) { bilgi.replaceChildren(); return; }
+  const i = ilerlemeOku(d), kalan = i ? i.toplam - i.biten : 0;
+  bilgi.style.setProperty("--renk", d.renk);
+  bilgi.innerHTML = `<section class="tanitim"><div>
+      <div><h2>${d.kahraman || d.ad}</h2>
+      <p>${d.tanitim || "Bu dersin kahramanı yakında burada olacak."}</p>
+      ${d.odev ? "<p><b>Bu dersten ödevin var.</b></p>" : ""}</div>
+      ${d.sayfa ? `<button type="button" class="dugme">${d.ad} dersine ${i?.biten && kalan ? "devam et" : "başla"}</button>` : ""}
+    </div></section>`;
+  bilgi.querySelector(".dugme")?.addEventListener("click", () => basla(d));
+  const sablon = d.bilgi && document.getElementById(d.bilgi);
+  if (sablon) bilgi.append(sablon.content.cloneNode(true));
+  const kadro = bilgi.querySelector("#kadro"); // Türkçenin kahramanları icerik.js'den gelir
+  if (kadro) kadro.innerHTML = TEMALAR.map(({ ad, renk, kahraman }) =>
+    `<li style="--renk:${renk}"><img src="img/${kahraman.resim}.webp" alt="" loading="lazy"><h3>${kahraman.ad}</h3><p>${ad}</p></li>`).join("");
+}
+
+function sec(ders) {
+  aktif?.classList.remove("aktif");
+  aktif = ders;
+  aktif?.classList.add("aktif");
+  secimAni = performance.now();
+  liste.classList.toggle("secim", !!aktif);
+  for (const li of liste.children) li.querySelector(".alan").setAttribute("aria-pressed", li === aktif);
+  tabelalariYaz();
+  bilgiGoster(DERSLER[[...liste.children].indexOf(aktif)]);
+}
+
+function basla(d) {
+  gecisYap(d.sayfa, { renk: d.renk, resim: d.sahneResmi || d.resim, yazi: `${d.ad} başlıyor!` });
+}
+
+// İlk tıklama karakteri öne çıkarır, ikincisi dersi başlatır.
+[...liste.children].forEach((ders, n) => {
+  const d = DERSLER[n];
+  ders.querySelector(".alan").addEventListener("click", () => {
+    if (ders !== aktif) return sec(ders);
+    if (performance.now() - secimAni < 500) return; // çift tıklama seçimi atlatmasın
+    if (d.sayfa) return basla(d);
+    ders.querySelector(".alan span").animate(
+      [0, -7, 6, -4, 0].map(x => ({ translate: `${x}px` })), { duration: 320 });
+  });
+});
 // Geri tuşuyla dönünce karakter seçili kalmasın, ilerleme de yenilensin.
-addEventListener("pageshow", () => { sec(null); durumuGoster(); });
+addEventListener("pageshow", () => sec(null));

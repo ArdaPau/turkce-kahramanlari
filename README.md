@@ -28,11 +28,11 @@
 | Millî Kültürümüz | Dede Korkut |
 | Hak ve Sorumluluklarımız | Karamanoğlu Mehmet Bey |
 
-Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Programı](https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/4)'ndan alınmıştır. Kahraman eşleştirmeleri ve sorular bu proje için hazırlanmıştır, MEB onaylı değildir.
+Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Programı](https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/4)'ndan alınmıştır. Her soru, kendi temasında yer alan bir öğrenme çıktısına bağlıdır ve `test.js` bunu denetler. Tek istisna, programın uygulama ilkelerinde geçen İstiklâl Marşı sorusudur. Oyun bütün çıktıları kapsamaz; konuşma ve yazma çıktılarını yalnızca seçme ve eşleştirmeyle destekler, sınıf içi çalışmanın yerini tutmaz. Kahraman eşleştirmeleri, metinler ve sorular bu proje için yazılmıştır, ders kitabından alınmamıştır ve MEB onaylı değildir.
 
 ## Öğretmen için
 
-**Karnem** sayfası, öğrencinin 13 becerideki başarısını MEB koduyla gösterir ve yazdırılabilir. Yalnızca ilk denemeler sayılır.
+**Karnem** sayfası, öğrencinin 21 becerideki başarısını MEB koduyla gösterir ve yazdırılabilir. Yalnızca ilk denemeler sayılır.
 
 ## Çalıştırma
 
@@ -46,7 +46,8 @@ Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Program�
 - `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir.
 - `oyun.js`: harita, düello, karne ve belge
 - `stil.css`: görünüm
-- `test.js`: içerik denetimi (`node test.js`)
+- `mufredat.js`: her temanın MEB öğrenme çıktısı kodları
+- `test.js`: içerik ve müfredat denetimi (`node test.js`)
 - `img/`: karakterler, Gemini ile üretildi
 
 Sesli okuma, bilgisayarda Türkçe ses yüklüyse çalışır. Yoksa metin ekranda gösterilir.

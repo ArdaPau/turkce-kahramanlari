@@ -1,6 +1,7 @@
 // İçerik denetimi. Çalıştır: node test.js
 const assert = require("node:assert");
 const fs = require("node:fs");
+const MUFREDAT = require("./mufredat.js");
 const { BECERILER, TEMALAR } = require("./icerik.js");
 
 assert.equal(TEMALAR.map(t => t.harf).join(""), "ANADİLİM");
@@ -13,12 +14,16 @@ for (const ders of require("./dersler.js")) {
 }
 
 let sayi = 0;
-for (const tema of TEMALAR) {
+for (const [t, tema] of TEMALAR.entries()) {
   assert(fs.existsSync(`img/${tema.kahraman.resim}.webp`), `${tema.kahraman.ad}: resim yok`);
   for (const soru of tema.duraklar.flat()) {
     const yer = `${tema.ad}: ${soru.s}`;
     sayi++;
     assert(BECERILER[soru.b], `${yer}: beceri yok`);
+    // İstiklâl Marşı bir çıktı kodu değildir, programın 12. uygulama ilkesinde yer alır.
+    const kod = BECERILER[soru.b].kod;
+    assert(soru.b === "mars" || MUFREDAT[t].includes(kod), `${yer}: ${kod} bu temanın çıktılarında yok`);
+    if (soru.b === "metin") assert(soru.m, `${yer}: okuma metni yok`);
     assert(soru.s && soru.a, `${yer}: soru veya açıklama yok`);
     if (soru.t === "sec" || soru.t === "dinle") {
       assert.equal(new Set([soru.d, ...soru.y]).size, 3, `${yer}: üç farklı seçenek olmalı`);

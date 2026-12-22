@@ -21,6 +21,7 @@ const golge = d => `<svg class="durus" viewBox="0 0 530 822" aria-hidden="true">
   <g fill="${d.renk}"><rect x="160" y="470" width="210" height="290" rx="80"/>
   <rect x="95" y="520" width="90" height="180" rx="45" transform="rotate(16 140 610)"/><rect x="345" y="520" width="90" height="180" rx="45" transform="rotate(-16 390 610)"/>
   <rect x="172" y="690" width="86" height="132" rx="34"/><rect x="272" y="690" width="86" height="132" rx="34"/><circle cx="265" cy="262" r="256"/></g>
+  <path fill="#1c2b50" opacity=".13" d="M385 36A256 256 0 1 1 60 415 270 270 0 0 0 385 36z"/>
   <text x="265" y="372" font-size="320">?</text><text x="265" y="652" font-size="${d.simge.length > 1 ? 82 : 130}">${d.simge}</text></svg>`;
 
 const liste = document.getElementById("dersler");
@@ -28,6 +29,7 @@ liste.innerHTML = DERSLER.map(d => {
   const etiket = d.sayfa ? `a href="${d.sayfa}"` : `button type="button" aria-disabled="true"`;
   return `<li class="ders" style="--renk:${d.renk}">
     <div class="isik"></div>
+    <div class="podyum"></div>
     ${d.bayrak ? BAYRAK : ""}
     <div class="figur">
       ${d.resim ? `<img class="durus" src="${d.resim}" alt=""><img class="durus poz" src="${d.sahneResmi || d.resim}" alt="">` : golge(d)}
@@ -38,7 +40,7 @@ liste.innerHTML = DERSLER.map(d => {
       <p>${d.tanitim || "Bu dersin kahramanı yakında sahneye çıkacak."}</p>
       ${d.sayfa ? "<em>Derse girmek için tıkla</em>" : ""}
     </div>
-    <${etiket} class="alan"><span>${d.ad}</span></${d.sayfa ? "a" : "button"}>
+    <${etiket} class="alan"><span><b>${d.ad}</b><small></small></span></${d.sayfa ? "a" : "button"}>
   </li>`;
 }).join("");
 
@@ -66,5 +68,34 @@ for (const ders of liste.children) {
   alan.addEventListener("blur", () => { if (aktif === ders) sahneyeAl(null); });
 }
 document.addEventListener("pointerdown", e => { if (!e.target.closest(".alan")) sahneyeAl(null); });
-// Geri tuşuyla dönünce sahne açık kalmasın.
-addEventListener("pageshow", () => sahneyeAl(null));
+
+// Tabelalardaki durum yazıları, karşılama ve başla düğmesi kayıtlı ilerlemeye göre değişir.
+function ilerlemeOku(d) {
+  try { return d.ilerleme?.() || null; } catch { return null; /* kayıt yok veya bozuk */ }
+}
+function durumuGoster() {
+  const durumlar = DERSLER.map(d => ({ d, i: ilerlemeOku(d) }));
+  durumlar.forEach(({ d, i }, n) => {
+    liste.children[n].querySelector("small").textContent =
+      !d.sayfa ? "Yakında" : !i?.biten ? "Başla" : i.biten < i.toplam ? `${i.biten}/${i.toplam} durak` : "Tamamlandı";
+  });
+  const acik = durumlar.filter(({ d }) => d.sayfa);
+  // Yarım kalan ders öne çıkar. Hiç yoksa ve tek ders açıksa o önerilir, yoksa seçim öğrencinindir.
+  const oneri = acik.find(({ i }) => i?.biten && i.biten < i.toplam) || (acik.length === 1 ? acik[0] : null);
+  const ad = durumlar.find(({ i }) => i?.ad)?.i.ad;
+  const { d, i } = oneri || {};
+  const bitti = i && i.biten >= i.toplam;
+  document.getElementById("karsilama").textContent = (ad ? `Merhaba ${ad}! ` : "") + (
+    !oneri ? "Bir kahraman seç ve başla."
+    : bitti ? `${d.ad} dersinin bütün duraklarını bitirdin.`
+    : i?.biten ? `${d.ad} dersinde ${i.toplam - i.biten} durak kaldı.`
+    : `${d.kahraman || d.ad} sahnede seni bekliyor.`);
+  const basla = document.getElementById("basla");
+  basla.hidden = !oneri;
+  if (oneri) {
+    basla.href = d.sayfa;
+    basla.textContent = `${d.ad} dersi${bitti ? "ni aç" : i?.biten ? "ne devam et" : "ne başla"}`;
+  }
+}
+// Geri tuşuyla dönünce sahne açık kalmasın, ilerleme de yenilensin.
+addEventListener("pageshow", () => { sahneyeAl(null); durumuGoster(); });

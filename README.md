@@ -4,9 +4,9 @@
 
 ## Ana sayfa
 
-`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Fare bir karakterin üzerine gelince ortalık kararır, sahne ışığı yanar ve karakter öne çıkar. Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
+`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Sayfa bir okul tiyatrosu sahnesidir, her ders kendi podyumunda durur. Podyumdaki tabelada dersin durumu yazar: açık olmayan derslerde "Yakında", yarım kalan derste biten durak sayısı. Üstteki düğme öğrenciyi doğrudan açık derse, kaldığı yere götürür. Fare bir karakterin üzerine gelince ortalık kararır, sahne ışığı yanar ve karakter öne çıkar. Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
 
-**Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun.
+**Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun. İlerleme de görünsün isterseniz `ilerleme` alanını Türkçedeki örneğe bakarak ekleyin.
 
 ## Türkçe oyunu nasıl oynanır?
 

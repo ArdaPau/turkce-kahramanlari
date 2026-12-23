@@ -43,7 +43,6 @@ const golge = d => `<svg class="durus" viewBox="0 0 530 822" aria-hidden="true">
 const liste = document.getElementById("dersler");
 liste.innerHTML = DERSLER.map((d, no) => {
   return `<li class="ders${d.bayrak ? " bayrakli" : ""}${d.sayfa ? " acik" : ""}" style="--renk:${d.renk};--no:${no}">
-    ${d.odev ? '<i class="odev-isigi"></i>' : ""}
     ${d.bayrak ? bayrak(no) : ""}
     ${d.esyalar.map((e, i) => `<span class="esya e${i}" style="--i:${i}" aria-hidden="true">${ESYA[e] || `<b>${e}</b>`}</span>`).join("")}
     <div class="figur"><div class="govde">

@@ -4,7 +4,7 @@
 
 ## Ana sayfa
 
-`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Bir karaktere tıklanınca zıplayıp öne çıkar, sütunu genişler ve altta yalnızca o dersin bilgileri açılır. Türkçede arkasına üç fırça darbesiyle Türk bayrağı çizilir. Karaktere yeniden tıklamak ya da "Başla" düğmesi, fırça darbeli bir geçişle dersi başlatır. Ödev verilen dersin karakterinin arkasında hafif bir ışık yanar (`dersler.js` içinde `odev: true`). Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
+`index.html` beş dersi yan yana gösterir: Matematik, Türkçe, Fen Bilimleri, Hayat Bilgisi ve İngilizce. Bir karaktere tıklanınca zıplayıp öne çıkar, sütunu genişler ve altta yalnızca o dersin bilgileri açılır. Türkçede arkasına üç fırça darbesiyle Türk bayrağı çizilir. Karaktere yeniden tıklamak ya da "Başla" düğmesi, fırça darbeli bir geçişle dersi başlatır. Ödev verilen dersin tabelasında "Ödevin var" yazar (`dersler.js` içinde `odev: true`). Türkçenin karakteri Cemal Safi'dir. Türk Dil Kurumu 2003'te ona Türkçeyi en etkin ve güzel kullanan şair ödülünü vermiştir ([kaynak](https://www.biyografiler.com/kimdir/cemal-safi)).
 
 **Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun. İlerleme de görünsün isterseniz `ilerleme` alanını Türkçedeki örneğe bakarak ekleyin. Ders seçilince altta çıkacak bilgileri `index.html` içinde bir `<template>` olarak yazıp adını `bilgi` alanına girin.
 

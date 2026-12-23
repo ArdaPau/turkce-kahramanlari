@@ -58,13 +58,6 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .durus text { fill: #ffffffd9; font-weight: 800; text-anchor: middle; }
 .poz { opacity: 0; }
 
-/* Ödev verilen dersin karakteri arkasındaki ışıkla belli olur. */
-.odev-isigi {
-  position: absolute; inset: 0; transition: opacity .3s; animation: isilti 2.8s infinite ease-in-out;
-  background: radial-gradient(circle at 50% calc(1.8rem + var(--boy) * .31), #fffbe0 calc(var(--boy) * .3), #ffe98ad9 calc(var(--boy) * .4), #ffe98a00 calc(var(--boy) * .58));
-}
-.aktif .odev-isigi { opacity: 0; animation: none; }
-
 /* Bayrak: maskedeki kıllar sırayla çizilir. Seçim bitince önce solar, sonra başa sarılır. */
 .bayrak { position: absolute; z-index: 1; top: .5rem; left: 50%; width: var(--bay); translate: -50% 0; opacity: 0; transition: opacity .2s; }
 .bayrak mask path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 0s .2s; }
@@ -101,7 +94,6 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .bayrakli .e2 { --x: calc(var(--bay) * .37); --r: 4deg; }
 .bayrakli :is(.e3, .e4, .e5) { display: none; }
 
-@keyframes isilti { 50% { opacity: .55; } }
 @keyframes gel { from { translate: 0 40%; opacity: 0; } }
 @keyframes nefes { 50% { transform: scale(1.008, .985); } }
 @keyframes zipla {

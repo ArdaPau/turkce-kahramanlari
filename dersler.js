@@ -5,7 +5,7 @@
 //   sahneResmi : fare üzerine gelince geçilen poz. resim ile aynı boyutta olmalı
 //   sayfa      : dersin sayfası ("matematik.html")
 //   bilgi      : ders seçilince altta açılan bölüm. index.html'deki <template>'in id'si
-//   odev       : true ise ödev verilmiştir, karakterin arkasında hafif bir ışık yanar
+//   odev       : true ise ödev verilmiştir, tabelada "Ödevin var" yazar
 //   ilerleme   : kayıtlı ilerlemeyi veren işlev: { biten, toplam }. Yazılmazsa yalnızca "Başla" görünür
 //   bayrak     : true ise karakterin arkasına üç fırça darbesiyle Türk bayrağı çizilir
 //   esyalar    : karakterin yanında beliren en çok 6 şey (bayraklı derste 3). "kalem", "kagit", "hokka" veya herhangi bir harf

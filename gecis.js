@@ -22,14 +22,14 @@ function gecisCiz({ renk, resim, yazi }) {
   document.documentElement.append(kutu);
   return kutu;
 }
-const YON = [-1, 1, -1];
+const GECIS_YON = [-1, 1, -1];
 
 function gecisYap(adres, bilgi) {
   if (document.querySelector(".gecis")) return; // çift tıklama
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { location.href = adres; return; }
   const kutu = gecisCiz(bilgi);
   kutu.querySelectorAll(".darbe").forEach((d, i) => d.animate(
-    [{ transform: `translateX(${YON[i] * 105}%)` }, { transform: "none" }],
+    [{ transform: `translateX(${GECIS_YON[i] * 105}%)` }, { transform: "none" }],
     { duration: 480, delay: i * 170, easing: "cubic-bezier(.5, 0, .2, 1)", fill: "both" }));
   kutu.querySelector(".gecis-orta").animate([
     { transform: "translateY(60vh) scale(.8, 1.15)" },
@@ -54,7 +54,7 @@ function gecisAc() {
       { transform: "none" }, { transform: "translateY(3vh) scale(1.06, .93)", offset: .3 }, { transform: "translateY(-110vh)" }
     ], { duration: 520, easing: "ease-in", fill: "both" });
     kutu.querySelectorAll(".darbe").forEach((d, i) => d.animate(
-      [{ transform: "none" }, { transform: `translateX(${-YON[i] * 105}%)` }],
+      [{ transform: "none" }, { transform: `translateX(${-GECIS_YON[i] * 105}%)` }],
       { duration: 560, delay: 260 + i * 150, easing: "cubic-bezier(.6, 0, .4, 1)", fill: "both" }));
     setTimeout(() => kutu.remove(), 1200);
   }, 200);

@@ -11,7 +11,18 @@
 //   esyalar    : karakterin yanında beliren en çok 6 şey (bayraklı derste 3). "kalem", "kagit", "hokka" veya herhangi bir harf
 // Resim yoksa ders renginde bir gölge karakter gösterilir.
 const DERSLER = [
-  { ad: "Matematik", renk: "#e8743b", simge: "+", esyalar: ["1", "2", "3", "+", "×", "="] },
+  {
+    ad: "Matematik", renk: "#e8743b", simge: "+",
+    kahraman: "Ali Kuşçu",
+    tanitim: "Semerkant'taki gözlemevinde yıldızları inceledi, İstanbul'da ders verdi ve matematik kitabı yazdı.",
+    // Çizim gelince: resim: "img/kuscu.webp", sahneResmi: "img/kuscu-sahne.webp",
+    sayfa: "matematik.html", bilgi: "bilgi-matematik",
+    ilerleme() {
+      const { yildiz } = JSON.parse(localStorage.getItem("matematik-kahramanlari")).kisiler[0];
+      return { biten: Object.keys(yildiz).filter(no => no <= 36).length, toplam: 36 }; // 36'dan sonrakiler ek ders
+    },
+    esyalar: ["1", "2", "3", "+", "×", "="]
+  },
   {
     ad: "Türkçe", renk: "#c62f3b", simge: "Ş",
     kahraman: "Cemal Safi",

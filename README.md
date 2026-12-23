@@ -8,6 +8,10 @@
 
 **Diğer dersleri eklemek için:** `dersler.js` dosyasında kendi dersinizi bulun, karakterinizin resmini `img/` klasörüne koyun ve `kahraman`, `tanitim`, `resim`, `sahneResmi`, `sayfa` alanlarını doldurun. İlerleme de görünsün isterseniz `ilerleme` alanını Türkçedeki örneğe bakarak ekleyin. Ders seçilince altta çıkacak bilgileri `index.html` içinde bir `<template>` olarak yazıp adını `bilgi` alanına girin.
 
+## Matematik oyunu: Yıldız Yolu
+
+Ali Kuşçu ile 36 haftalık yol. Her haftada konu anlatımı ve 7 soru vardır; 29. haftada bir de ek ders (alan ölçme) bulunur. Yanlış sorular "Hatalarım" bölümünde birikir, atölyelerde cisim, kâğıt katlama, ölçme ve kesir etkinlikleri vardır. Üyelik yoktur, isim sorulmaz. Ligdeki diğer öğrenciler örnektir. Sorular bu proje için yazılmıştır, MEB onaylı değildir. Haftaların programla uyumu bu depoda ayrıca denetlenmemiştir.
+
 ## Türkçe oyunu nasıl oynanır?
 
 1. Haritadan bir durak seçilir ve kahramanın kısa tanıtımı okunur.
@@ -43,6 +47,9 @@ Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Program�
 - `index.html`, `ana.js`, `ana.css`: ana sayfa
 - `gecis.js`, `gecis.css`: sayfalar arası fırça geçişi
 - `dersler.js`: ana sayfadaki derslerin listesi
+- `matematik.html`, `matematik.js`, `matematik.css`: matematik oyunu
+- `matematik-icerik.js`: matematik konuları ve soruları
+- `font/`: matematik oyununun yazı tipleri (Andika, Baloo 2)
 - `turkce.html`: Türkçe oyunu
 - `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir.
 - `oyun.js`: harita, düello, karne ve belge

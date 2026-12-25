@@ -87,51 +87,170 @@ function harfler() {
   return `<div class="harfler" role="img" aria-label="Kurtarılan harf: ${sayi} / 8">${h.slice(0, 3).join("")}<i></i>${h.slice(3).join("")}</div>`;
 }
 
-function harita() {
+const rakipAdi = i => DURAKLAR[i].d ? "Sözyutan" : DURAKLAR[i].tema.golge;
+const yildizlar = (y, sinif = "") => `<span class="yildizlar ${sinif}" role="img" aria-label="${y} yıldız">${"★".repeat(y)}<i>${"★".repeat(3 - y)}</i></span>`;
+
+// gelinen: az önce ilk kez kazanılan bölüm. Verilirse kahraman oradan sıradaki bölüme ilerler.
+function harita(gelinen) {
   const siradaki = DURAKLAR.findIndex((d, i) => acikMi(i) && !kayit.yildiz[d.id]);
   const seri = kayit.sonGun >= gun(-1) ? kayit.seri : 0;
+  const bolum = (t, d) => {
+    const i = DURAKLAR.findIndex(x => x.t === t && x.d === d), y = kayit.yildiz[`${t}-${d}`] || 0;
+    const durum = y ? "bitti" : i === siradaki ? "siradaki" : "kapali";
+    return `
+      <button class="bolum ${d ? "patron" : ""} ${durum}" data-durak="${i}" ${acikMi(i) ? "" : "disabled"}
+        aria-label="${i + 1}. bölüm, rakip: ${rakipAdi(i)}${y ? `, ${y} yıldız` : i === siradaki ? ", sıradaki" : ", kilitli"}">
+        <span class="madalyon">${d ? `<img src="img/sozyutan.webp" alt="">` : i + 1}</span>
+        ${d ? `<span class="harf ${y ? "acik" : ""}">${y ? TEMALAR[t].harf : "?"}</span>` : ""}
+        ${y ? yildizlar(y) : i === siradaki ? `<b class="basla">Başla</b>` : ""}
+      </button>`;
+  };
   goster(`
     <header class="ust">
       <strong>Türkçe</strong>
+      ${harfler()}
       <span>${kayit.puan} puan</span>
       <span>${seri} günlük seri</span>
       <button class="ince" id="karne">Karnem</button>
       <a class="ince" href="index.html">Dersler</a>
     </header>
-    ${harfler()}
-    ${siradaki === 0 ? `<p class="gorev">Sözyutan bu sekiz harfi yuttu. Durakları bitir, harfleri geri al!</p>` : ""}
-    ${siradaki < 0 ? `<button class="dugme belge-ac" id="belge">Belgeni al</button>` : ""}
     <main class="yol">
+      <svg class="patika" aria-hidden="true"><path class="kenar"/><path class="toprak"/><path class="gidilen"/></svg>
       ${TEMALAR.map((tema, t) => {
-        const ilk = DURAKLAR.findIndex(d => d.t === t);
-        const acik = acikMi(ilk);
+        const acik = acikMi(t * 2);
+        const yer = DURAKLAR[siradaki]?.t === t ? `bolumde-${DURAKLAR[siradaki].d}` : "";
         return `
-        <section class="tema ${acik ? "" : "kilitli"} ${t % 2 ? "ters" : ""}" style="--renk:${tema.renk}">
-          <button class="tema-kahraman" data-kart="${t}" ${acik ? "" : "disabled"} aria-label="${tema.kahraman.ad} kartını aç">
-            <img src="img/${tema.kahraman.resim}.webp" alt="" loading="lazy">
-          </button>
-          <div class="tema-bilgi">
-            <small>${t + 1}. tema</small>
-            <h2>${tema.ad}</h2>
-            <p>${tema.kahraman.ad}</p>
-            <div class="duraklar">
-              ${tema.duraklar.map((_, d) => {
-                const i = ilk + d, y = kayit.yildiz[`${t}-${d}`] || 0;
-                return `<button class="durak ${i === siradaki ? "siradaki" : ""} ${y ? "bitti" : ""}" data-durak="${i}" ${acikMi(i) ? "" : "disabled"}>
-                  ${d ? "Büyük düello" : "Alıştırma"}
-                  <span class="yildizlar" aria-label="${y} yıldız">${"★".repeat(y)}<i>${"★".repeat(3 - y)}</i></span>
-                </button>`;
-              }).join("")}
-            </div>
+        <section class="bolge ${acik ? "" : "kilitli"} ${t % 2 ? "ters" : ""}" style="--renk:${tema.renk}">
+          <div class="saha">
+            ${MANZARA[t]}
+            <div class="tabela"><small>${t + 1}. tema</small><h2>${tema.ad}</h2><p>${tema.kahraman.ad}</p></div>
+            ${bolum(t, 0)}${bolum(t, 1)}
+            <button class="kahraman ${yer}" data-kart="${t}" ${acik ? "" : "disabled"} aria-label="${tema.kahraman.ad} kartını aç">
+              <img src="img/${tema.kahraman.resim}.webp" alt="">
+            </button>
           </div>
         </section>`;
       }).join("")}
+      <section class="bitis">
+        <h2>Yolun sonu</h2>
+        <p>${siradaki < 0 ? "Bütün harfleri kurtardın!" : "Sözyutan bu sekiz harfi yuttu. Rakipleri yen, harfleri geri al!"}</p>
+        ${harfler()}
+        <button class="dugme" id="belge" ${siradaki < 0 ? "" : "disabled"}>Belgeni al</button>
+      </section>
     </main>`, "harita");
-  tikla("[data-durak]", e => kart(DURAKLAR[e.dataset.durak].t, +e.dataset.durak));
+  tikla("[data-durak]", e => {
+    const i = +e.dataset.durak, { t, d, id } = DURAKLAR[i];
+    // Yeni bir temaya girerken önce kahraman tanıtılır.
+    d === 0 && !kayit.yildiz[id] ? kart(t, i) : rakip(i);
+  });
   tikla("[data-kart]", e => kart(+e.dataset.kart));
   tikla("#karne", karne);
   tikla("#belge", belge);
-  ekran.querySelector(".siradaki")?.scrollIntoView({ block: "center" });
+
+  const hedef = ekran.querySelector(".siradaki") ?? ekran.querySelector(".bitis");
+  const yuru = gelinen !== undefined && siradaki === gelinen + 1 && !azHareket;
+  patikaCiz(yuru ? gelinen : siradaki);
+  (yuru ? ekran.querySelector(`[data-durak="${gelinen}"]`) : hedef).scrollIntoView({ block: "center" });
+  if (yuru) ilerle(gelinen, siradaki);
+}
+
+// Patika bölümlerin ortasından geçer, `varilan` bölüme kadar sarıya boyanır (-1: hepsi).
+let patikaUzunluk = [], patikaVarilan = 0;
+function patikaCiz(varilan = patikaVarilan) {
+  const svg = ekran.querySelector(".patika");
+  if (!svg) return;
+  patikaVarilan = varilan;
+  const kok = svg.getBoundingClientRect();
+  const noktalar = [...ekran.querySelectorAll(".madalyon")].map(e => {
+    const r = e.getBoundingClientRect();
+    return [r.left - kok.left + r.width / 2, r.top - kok.top + r.height / 2];
+  });
+  noktalar.push([kok.width / 2, kok.height - 180]);
+  const [cizgi, ...diger] = svg.querySelectorAll("path");
+  let d = `M${noktalar[0]}`;
+  patikaUzunluk = noktalar.map(([x, y], i) => {
+    if (!i) return 0;
+    const [px, py] = noktalar[i - 1], orta = (py + y) / 2;
+    d += `C${px} ${orta} ${x} ${orta} ${x} ${y}`;
+    cizgi.setAttribute("d", d);
+    return cizgi.getTotalLength();
+  });
+  diger.forEach(p => p.setAttribute("d", d));
+  const boy = patikaUzunluk.at(varilan);
+  // 0 uzunluktaki yuvarlak uçlu çizgi nokta bırakır, o yüzden başta gizlenir.
+  Object.assign(diger[1].style, { strokeDasharray: `${boy} 99999`, visibility: boy ? "" : "hidden" });
+}
+addEventListener("resize", () => patikaCiz());
+
+// Kazanılan bölümden sıradakine: yol boyanır, kahraman yürür, yeni bölüm açılır.
+async function ilerle(eski, yeni) {
+  const dugme = ekran.querySelector(`[data-durak="${yeni}"]`), adam = ekran.querySelector(`[data-kart="${DURAKLAR[yeni].t}"]`);
+  const [yol, , boya] = ekran.querySelectorAll(".patika path");
+  const u1 = patikaUzunluk[eski], u2 = patikaUzunluk[yeni], sure = 1500;
+  const ayniTema = DURAKLAR[eski].t === DURAKLAR[yeni].t;
+  dugme.classList.add("aciliyor");
+  const son = yol.getPointAtLength(u2), ilk = yol.getPointAtLength(u1);
+  // Aynı temada kahraman yolu yürür; yeni temada kendi yerinden zıplayarak yola katılır.
+  if (!ayniTema) adam.classList.add("bekliyor");
+  else adam.style.transform = `translate(${ilk.x - son.x}px, ${ilk.y - son.y}px)`;
+  await bekle(500);
+  if (!dugme.isConnected) return;
+  dugme.scrollIntoView({ block: "center", behavior: "smooth" });
+  boya.style.visibility = "";
+  boya.animate([{ strokeDasharray: `${u1} 99999` }, { strokeDasharray: `${u2} 99999` }], { duration: sure, easing: "ease-in-out", fill: "forwards" });
+  if (ayniTema) {
+    adam.animate(Array.from({ length: 41 }, (_, i) => {
+      const n = yol.getPointAtLength(u1 + (u2 - u1) * i / 40), adim = Math.abs(Math.sin(i / 40 * Math.PI * 6));
+      return { transform: `translate(${n.x - son.x}px, ${n.y - son.y - adim * 14 + Math.sin(i / 40 * Math.PI) * 52}px) rotate(${i % 40 ? Math.sin(i / 40 * Math.PI * 6) * 4 : 0}deg)` };
+    }), { duration: sure, easing: "ease-in-out", fill: "forwards" });
+  }
+  await bekle(sure);
+  if (!dugme.isConnected) return;
+  if (!ayniTema) {
+    const once = adam.getBoundingClientRect();
+    adam.classList.remove("bekliyor");
+    const sonra = adam.getBoundingClientRect(), x = once.left - sonra.left, y = once.top - sonra.top;
+    adam.animate([
+      { transform: `translate(${x}px, ${y}px)` },
+      { transform: `translate(${x / 2}px, ${Math.min(y, 0) - 70}px)`, easing: "ease-in" },
+      { transform: "none" }
+    ], { duration: 700, easing: "ease-out" });
+    await bekle(700);
+    if (!dugme.isConnected) return;
+  }
+  patikaVarilan = yeni;
+  dugme.classList.remove("aciliyor");
+  dugme.classList.add("acildi");
+  SES.dogru();
+}
+
+// ---------- Rakip ekranı ----------
+function rakip(i) {
+  const { tema, sorular, id, t, d } = DURAKLAR[i], y = kayit.yildiz[id] || 0;
+  goster(`
+    <article class="karsilasma" style="--renk:${tema.renk}">
+      <div class="taraf biz">
+        <img src="img/${tema.kahraman.resim}.webp" alt="">
+        <p><b>${tema.kahraman.ad}</b>${tema.kahraman.unvan}</p>
+      </div>
+      <div class="taraf onlar">
+        <img class="${d ? "" : "golge"}" src="img/sozyutan.webp" alt="">
+        <p><b>${rakipAdi(i)}</b>${d ? "Harf yutan canavar" : "Sözyutan'ın gölgesi"}</p>
+      </div>
+      <strong class="vs" aria-hidden="true">VS</strong>
+      <div class="bilgi">
+        <h1>${i + 1}. bölüm${d ? ": Büyük düello" : ""}</h1>
+        <p>${d ? temaBitti(t) ? `“${tema.harf}” harfini kurtardın. Yeniden meydan oku!` : "Kazanırsan yuttuğu harfi geri alırsın!" : "Onu yenersen Sözyutan'ın yolu açılır."}</p>
+        <p>${sorular.length} soru ${yildizlar(y)}</p>
+        <ul>${[...new Set(sorular.map(s => BECERILER[s.b].ad))].map(ad => `<li>${ad}</li>`).join("")}</ul>
+        <footer>
+          <button class="ince" id="geri">Haritaya dön</button>
+          <button class="dugme" id="basla">Düelloya başla</button>
+        </footer>
+      </div>
+    </article>`, "rakip-ekrani");
+  tikla("#geri", () => harita());
+  tikla("#basla", () => duello(i));
 }
 
 // ---------- Kahraman kartı ----------
@@ -151,29 +270,30 @@ function kart(t, durakNo) {
       </div>
       <footer>
         <button class="ince" id="geri">Haritaya dön</button>
-        ${durakNo === undefined ? "" : `<button class="dugme" id="basla">Düelloya başla</button>`}
+        ${durakNo === undefined ? "" : `<button class="dugme" id="basla">Rakibini gör</button>`}
       </footer>
     </article>`, "kart-ekrani");
   if (!turkceSes()) ekran.querySelector("#dinle").hidden = true;
   tikla("#dinle", () => oku(`${k.ad}. ${k.tanitim}`));
-  tikla("#geri", harita);
-  tikla("#basla", () => duello(durakNo));
+  tikla("#geri", () => harita());
+  tikla("#basla", () => rakip(durakNo));
 }
 
 // ---------- Düello ----------
 async function duello(durakNo) {
-  const { tema, sorular, id, d, t } = DURAKLAR[durakNo];
+  const { tema, sorular, id, d, t } = DURAKLAR[durakNo], rakipAd = rakipAdi(durakNo);
   const kuyruk = karistir(sorular);
   const ilkDeneme = new Set(sorular);
   let can = CAN, vurus = 0, hata = 0, puan = 0, bitti = false;
 
   goster(`
     <div class="sahne" style="--renk:${tema.renk}">
+      ${MANZARA[t]}
       <button class="ince cik" id="cik">Çık</button>
-      <div class="cubuk canavar-can" aria-label="Sözyutan'ın gücü"><b>Sözyutan</b><span><i></i></span></div>
+      <div class="cubuk canavar-can" aria-label="Rakibin gücü"><b>${rakipAd}</b><span><i></i></span></div>
       <div class="canlar" aria-live="polite"></div>
       <img class="oyuncu" src="img/${tema.kahraman.resim}.webp" alt="${tema.kahraman.ad}">
-      <img class="canavar" src="img/sozyutan.webp" alt="Sözyutan">
+      <img class="canavar ${d ? "" : "golge"}" src="img/sozyutan.webp" alt="${rakipAd}">
       <span class="mermi" hidden></span>
       <div class="patlama" hidden></div>
     </div>
@@ -240,7 +360,7 @@ async function duello(durakNo) {
   SES.zafer();
   canavar.classList.add("yenildi");
   await bekle(azHareket ? 0 : 900);
-  if (!bitti) sonuc({ tema, yildiz, puan, hata, harfYeni: harfYeni && temaBitti(t), durakNo, d });
+  if (!bitti) sonuc({ tema, yildiz, puan, hata, harfYeni: harfYeni && temaBitti(t), durakNo, ilk: !eskiYildiz });
 }
 
 function soruSor(panel, soru) {
@@ -377,20 +497,21 @@ function aciklama(panel, soru, canBitti) {
   });
 }
 
-function sonuc({ tema, yildiz, puan, hata, harfYeni, durakNo }) {
+function sonuc({ tema, yildiz, puan, hata, harfYeni, durakNo, ilk }) {
   const son = durakNo === DURAKLAR.length - 1;
   goster(`
     <div class="sonuc-kutu" style="--renk:${tema.renk}">
       <img src="img/${tema.kahraman.resim}.webp" alt="">
-      <h1>${harfYeni ? "Bir harf kurtardın!" : "Sözyutan kaçtı!"}</h1>
+      <h1>${harfYeni ? "Bir harf kurtardın!" : `${rakipAdi(durakNo)} yenildi!`}</h1>
+      <p>${durakNo + 1}. bölüm tamamlandı</p>
       ${harfYeni ? `<span class="harf acik dev">${tema.harf}</span>` : ""}
-      <p class="yildizlar buyuk" aria-label="${yildiz} yıldız">${"★".repeat(yildiz)}<i>${"★".repeat(3 - yildiz)}</i></p>
+      ${yildizlar(yildiz, "buyuk")}
       <p>+${puan} puan${hata ? `, ${hata} yanlış` : ", hiç yanlış yok"}</p>
       ${harfler()}
-      <button class="dugme" id="devam">${son ? "Belgeni al" : "Devam et"}</button>
+      <button class="dugme" id="devam">${son ? "Belgeni al" : ilk ? "Sonraki bölüme ilerle" : "Haritaya dön"}</button>
       <button class="ince" id="tekrar">Tekrar oyna</button>
     </div>`, "sonuc");
-  tikla("#devam", son ? belge : harita);
+  tikla("#devam", () => son ? belge() : harita(ilk ? durakNo : undefined));
   tikla("#tekrar", () => duello(durakNo));
 }
 
@@ -416,7 +537,7 @@ function karne() {
         <button class="dugme" id="yazdir">Yazdır</button>
       </footer>
     </article>`, "kagit-ekrani");
-  tikla("#geri", harita);
+  tikla("#geri", () => harita());
   tikla("#yazdir", () => print());
 }
 
@@ -433,8 +554,9 @@ function belge() {
         <button class="dugme" id="yazdir">Yazdır</button>
       </footer>
     </article>`, "kagit-ekrani");
-  tikla("#geri", harita);
+  tikla("#geri", () => harita());
   tikla("#yazdir", () => print());
 }
 
 harita();
+document.fonts?.ready.then(() => patikaCiz()); // yazı tipi gelince yerler kayabilir

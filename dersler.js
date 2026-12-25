@@ -33,7 +33,7 @@ const DERSLER = [
     odev: true, // örnek: ödev yoksa bu satırı sil
     ilerleme() {
       const { yildiz } = JSON.parse(localStorage.getItem("turkce-kahramanlari"));
-      return { biten: Object.values(yildiz).filter(y => y > 0).length, toplam: TEMALAR.flatMap(t => t.duraklar).length };
+      return { biten: Object.values(yildiz).filter(y => y > 0).length, toplam: TEMALAR.flatMap(t => t.duraklar).length, birim: "bölüm" };
     },
     esyalar: ["kalem", "kagit", "hokka"]
   },

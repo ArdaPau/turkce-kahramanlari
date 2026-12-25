@@ -5,6 +5,7 @@
 //   dinle    : metin sesli okunur (alanlar sec ile aynı)
 //   sirala   : kelimeleri veya olayları sıraya koy (d: doğru sıra)
 //   eslestir : çiftleri eşleştir (c: [sol, sağ] çiftleri)
+// Her temada iki bölüm vardır: ilkinde Sözyutan'ın gölgesiyle (golge), ikincisinde Sözyutan'ın kendisiyle düello yapılır.
 // b: beceri anahtarı (BECERILER), a: yanlış yapınca gösterilen açıklama
 
 // Kodlar MEB İlkokul Türkçe Dersi Öğretim Programı, 3. sınıf öğrenme çıktılarıdır.
@@ -34,7 +35,7 @@ const BECERILER = {
 
 const TEMALAR = [
   {
-    ad: "Değerlerimizle Yaşıyoruz", harf: "A", renk: "#2f9e6e",
+    ad: "Değerlerimizle Yaşıyoruz", harf: "A", renk: "#2f9e6e", golge: "Virgül Kapan",
     kahraman: {
       ad: "Yunus Emre", resim: "yunus", unvan: "Sevginin şairi",
       tanitim: "Yaklaşık 700 yıl önce Anadolu'da yaşadı. Herkesin anlayacağı sade bir Türkçeyle sevgi ve hoşgörü şiirleri yazdı.",
@@ -59,7 +60,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Atatürk ve Kahramanlarımız", harf: "N", renk: "#c8453b",
+    ad: "Atatürk ve Kahramanlarımız", harf: "N", renk: "#c8453b", golge: "Hece Hırsızı",
     not: "Atatürk, 1928'de Harf Devrimi ile bugünkü Türk alfabesini bize kazandırdı. 1932'de de Türk Dil Kurumunun temelini attı.",
     kahraman: {
       ad: "Mehmed Âkif Ersoy", resim: "akif", unvan: "İstiklâl Marşı şairi",
@@ -85,7 +86,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Doğayı Tanıyoruz", harf: "A", renk: "#5f8f2f",
+    ad: "Doğayı Tanıyoruz", harf: "A", renk: "#5f8f2f", golge: "Kelime Saklayan",
     kahraman: {
       ad: "Âşık Veysel", resim: "veysel", unvan: "Bağlamasıyla gören ozan",
       tanitim: "1894-1973 yıllarında yaşadı, Sivaslı bir halk ozanıdır. Çocukken görme yetisini kaybetti. Bağlaması ve şiirleriyle toprağı, doğayı ve dostluğu anlattı.",
@@ -109,7 +110,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Bilgi Hazinemiz", harf: "D", renk: "#b7791f",
+    ad: "Bilgi Hazinemiz", harf: "D", renk: "#b7791f", golge: "Sözlük Kemiren",
     kahraman: {
       ad: "Kâşgarlı Mahmud", resim: "kasgarli", unvan: "İlk Türkçe sözlüğün yazarı",
       tanitim: "11. yüzyılda yaşadı. Türklerin yaşadığı yerleri gezdi; sözcükleri, atasözlerini ve şiirleri topladı. Kitabına bir de harita çizdi.",
@@ -133,7 +134,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Yeteneklerimizi Kullanıyoruz", harf: "İ", renk: "#2b7fb8",
+    ad: "Yeteneklerimizi Kullanıyoruz", harf: "İ", renk: "#2b7fb8", golge: "Benzetme Bozan",
     kahraman: {
       ad: "Evliya Çelebi", resim: "evliya", unvan: "Büyük gezgin",
       tanitim: "1611'de İstanbul'da doğdu. Uzun yıllar boyunca gezdi. Gördüğü şehirleri, insanları ve yemekleri merakla ve neşeyle yazdı.",
@@ -157,7 +158,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Bilim Yolculuğu", harf: "L", renk: "#4b5fc1",
+    ad: "Bilim Yolculuğu", harf: "L", renk: "#4b5fc1", golge: "Atasözü Unutan",
     kahraman: {
       ad: "Oktay Sinanoğlu", resim: "oktay", unvan: "Türkçe düşünen bilim insanı",
       tanitim: "1935-2015 yıllarında yaşadı. Genç yaşta Yale Üniversitesinde kimya profesörü oldu. Bilimin Türkçe öğretilmesi gerektiğini savundu.",
@@ -181,7 +182,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Millî Kültürümüz", harf: "İ", renk: "#a8552a",
+    ad: "Millî Kültürümüz", harf: "İ", renk: "#a8552a", golge: "Masal Yutan",
     kahraman: {
       ad: "Dede Korkut", resim: "korkut", unvan: "Hikâyelerin bilge dedesi",
       tanitim: "Oğuz Türklerinin destansı hikâyelerini anlatan bilge ozandır. Kopuz çalar, öğüt verir, çocuklara ad koyar.",
@@ -205,7 +206,7 @@ const TEMALAR = [
     ]
   },
   {
-    ad: "Hak ve Sorumluluklarımız", harf: "M", renk: "#1f8a8a",
+    ad: "Hak ve Sorumluluklarımız", harf: "M", renk: "#1f8a8a", golge: "Harf Karıştıran",
     kahraman: {
       ad: "Karamanoğlu Mehmet Bey", resim: "karaman", unvan: "Türkçenin koruyucusu",
       tanitim: "13. yüzyılda yaşamış bir beydir. 13 Mayıs 1277'de Türkçe konuşulmasını isteyen fermanıyla tanınır.",

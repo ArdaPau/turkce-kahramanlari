@@ -16,8 +16,10 @@ Ali Kuşçu ile 36 haftalık yol. Her haftada konu anlatımı ve 7 soru vardır;
 
 ## Türkçe oyunu nasıl oynanır?
 
-1. Haritadan bir durak seçilir ve kahramanın kısa tanıtımı okunur.
-2. Soru doğru cevaplanınca nişan alınır ve Sözyutan'a harf atılır.
+Harita, sekiz temanın bölgelerinden geçen tek bir yoldur. Yolda 16 bölüm vardır ve her bölüm 5 soruluk bir düellodur. Bir bölüm kazanılınca yol boyanır, kahraman yürür ve sıradaki bölüm açılır. Her temada önce Sözyutan'ın bir gölgesi, sonra harfi saklayan Sözyutan'ın kendisi yenilir.
+
+1. Sıradaki bölüme tıklanır. Yeni temaya girerken kahramanın kısa tanıtımı okunur, sonra rakip görünür.
+2. Soru doğru cevaplanınca nişan alınır ve rakibe harf atılır.
 3. Yanlış cevapta Nasreddin Hoca konuyu açıklar, soru sonra tekrar gelir.
 4. Her temanın sonunda bir harf kurtarılır. Sekiz harf tamamlanınca belge alınır.
 
@@ -53,8 +55,9 @@ Tema adları ve karnedeki kodlar [MEB İlkokul Türkçe Dersi Öğretim Program�
 - `matematik-icerik.js`: matematik konuları ve soruları
 - `font/`: matematik oyununun yazı tipleri (Andika, Baloo 2)
 - `turkce.html`: Türkçe oyunu
-- `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir.
-- `oyun.js`: harita, düello, karne ve belge
+- `icerik.js`: temalar, kahramanlar ve 80 soru. Yeni soru buraya eklenir. Gölge rakiplerin adları `golge` alanındadır.
+- `manzara.js`: haritadaki bölgelerin çizimleri
+- `oyun.js`: harita, rakip ekranı, düello, karne ve belge
 - `stil.css`: görünüm
 - `mufredat.js`: her temanın MEB öğrenme çıktısı kodları
 - `test.js`: içerik ve müfredat denetimi (`node test.js`)

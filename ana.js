@@ -111,7 +111,7 @@ function tabelalariYaz() {
       !d.sayfa ? "Yakında"
       : li === aktif ? (bitti ? "Tekrar oyna" : i?.biten ? "Devam et" : "Başla")
       : d.odev ? "Ödevin var"
-      : bitti ? "Tamamlandı" : i?.biten ? `${i.biten}/${i.toplam} durak` : "Hazır";
+      : bitti ? "Tamamlandı" : i?.biten ? `${i.biten}/${i.toplam} ${i.birim ?? "durak"}` : "Hazır";
   });
 }
 

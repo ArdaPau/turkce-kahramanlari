@@ -30,14 +30,14 @@ const arkaCiz = (no, etiket, maske, ic, alt = "") => `<svg class="arka" viewBox=
 const bayrak = no => arkaCiz(no, "Türk bayrağı", `<g class="kil" stroke="#fff" stroke-width="2.5">${[0, 1, 2].map(darbe).join("")}</g>`, `<path fill="#e30a17" d="M0 0h176v100H0z"/>
   <g transform="translate(62)"><circle cx="50" cy="50" r="25" fill="#fff"/><circle cx="56.25" cy="50" r="20" fill="#e30a17"/><polygon fill="#fff" points="${yildiz(82.08, 50, 12.5)}"/></g>`);
 
-// Tahta mürekkep gibi yayılır: damla (112, 44) noktasına düşer, lekeler oradan yerlerine akar.
+// Tahta mürekkep gibi yayılır: leke (112, 44) noktasında belirir, oradan yerlerine akar.
 // Her leke: merkez x, merkez y, yarıçap. Süzgeç yakın lekeleri birbirine kaynaştırır.
 const LEKELER = [
   [112, 46, 42], [134, 46, 38], [90, 50, 42], [60, 47, 40], [32, 42, 27], [38, 68, 23], [150, 30, 20], [152, 66, 21],
   [167, 48, 7], [170, 24, 3.4], [122, 90, 7], [82, 92, 5], [14, 22, 6], [9, 58, 6], [56, 91, 5], [160, 88, 5],
   [171, 79, 2.6], [13, 86, 3], [5, 34, 1.8], [30, 8, 3], [172, 9, 1.8], [146, 95, 1.8]
 ].map(([x, y, r], n) => {
-  const gecikme = r < 8 ? 0 : .05 + Math.hypot(x - 112, y - 44) * .0017; // önce küçük damlalar sıçrar
+  const gecikme = r < 8 ? .05 : Math.hypot(x - 112, y - 44) * .0022; // küçük lekeler ortadan sıçrar
   const kenar = Array.from({ length: 40 }, (_, i) => {
     const a = i * Math.PI / 20, k = r * (1 + .05 * Math.sin(3 * a + n * 2) + .035 * Math.sin(5 * a + n * 5));
     return `${(k * Math.cos(a)).toFixed(1)} ${(k * Math.sin(a)).toFixed(1)}`;
@@ -66,7 +66,7 @@ const tahta = no => arkaCiz(no, "Üzerinde 7 × 8 = 56, üçgen, yarım pasta ve
   `<filter id="kaynas" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8"/></filter><g class="leke" fill="#fff" filter="url(#kaynas)">${LEKELER}</g>`,
   `<path fill="#24503d" d="M0 0h176v100H0z"/><g fill="none" stroke="#fff" stroke-linecap="round" opacity=".07"><path stroke-width="9" d="M20 24Q80 12 150 26M96 74Q130 62 160 72"/><path stroke-width="5" d="M30 60Q100 44 158 54M60 88Q110 80 146 88"/></g>
   <path class="yazi" d="${YAZI.join("")}"/><path class="toz" d="${TOZ}"/>`,
-  `<path class="damla" d="M112 30C115 38 118 41 118 45A6 6 0 0 1 106 45C106 41 109 38 112 30z"/><g class="leke" fill="#173a2b" stroke="#173a2b" stroke-width="2.4" filter="url(#kaynas)">${LEKELER}</g>`);
+  `<g class="leke" fill="#173a2b" stroke="#173a2b" stroke-width="2.4" filter="url(#kaynas)">${LEKELER}</g>`);
 
 const ESYA = {
   kalem: `<svg viewBox="0 0 40 120"><path fill="#ff9aa2" d="M8 14Q8 4 20 4t12 10v8H8z"/><path fill="#cfd8e3" d="M8 22h24v9H8z"/><path fill="#ffc83d" d="M8 31h24v57H8z"/><path fill="#eba91c" d="M24 31h8v57h-8z"/><path fill="#fbe3c4" d="M8 88h24L20 116z"/><path fill="#1c2b50" d="M15.700 106h8.600L20 116z"/></svg>`,

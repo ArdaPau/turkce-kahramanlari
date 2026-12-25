@@ -58,12 +58,11 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .durus text { fill: #ffffffd9; font-weight: 800; text-anchor: middle; }
 .poz { opacity: 0; }
 
-/* Bayrakta maskedeki kıllar sırayla çizilir, tahtada damla düşer ve mürekkep lekeleri yayılır. Seçim bitince önce solar, sonra başa sarılır. */
+/* Bayrakta maskedeki kıllar sırayla çizilir, tahtada mürekkep lekeleri yayılır. Seçim bitince önce solar, sonra başa sarılır. */
 .arka { position: absolute; z-index: 1; top: .5rem; left: 50%; width: var(--bay); translate: -50% 0; overflow: visible; opacity: 0; transition: opacity .2s; }
 .kil { fill: none; stroke-linecap: round; }
 .kil path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 0s .2s; }
 .leke path { transform: translate(112px, 44px) scale(0); transition: transform 0s .2s; }
-.damla { fill: #173a2b; opacity: 0; }
 .yazi { fill: none; stroke: #f6f7ee; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 .toz { fill: none; stroke: #24503d; stroke-width: .45; stroke-linecap: round; } /* yazıyı tebeşir gibi pürüzlü gösterir */
 .esya { position: absolute; z-index: 3; left: 50%; top: 1.8rem; width: calc(var(--boy) * .13); translate: -50% 0; opacity: 0; transform: translate(0, calc(var(--boy) * .5)) scale(.2); transition: transform .25s, opacity .2s; }
@@ -84,8 +83,7 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .aktif.arkali .alan span { transform: translateX(calc(var(--bay) * -.24)); }
 .aktif .arka { opacity: 1; transition-duration: .01s; animation: dalga 4s 1.4s infinite ease-in-out; }
 .aktif .kil path { stroke-dashoffset: 0; transition: stroke-dashoffset .34s calc(.16s + var(--n) * .3s + var(--k)) cubic-bezier(.5, 0, .3, 1); }
-.aktif .leke path { transform: translate(var(--x), var(--y)); transition: transform .62s calc(.32s + var(--k)) cubic-bezier(.25, .55, .3, 1); }
-.aktif .damla { animation: damla .34s cubic-bezier(.5, 0, .9, .6); }
+.aktif .leke path { transform: translate(var(--x), var(--y)); transition: transform .85s calc(.1s + var(--k)) cubic-bezier(.25, .55, .3, 1); }
 .aktif .esya { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg)); transition: transform .55s calc(.3s + var(--i) * .06s) cubic-bezier(.3, 1.6, .5, 1), opacity .15s calc(.3s + var(--i) * .06s); }
 .aktif .esya > * { animation: suzul 3s calc(var(--i) * -.6s) infinite ease-in-out; }
 .e0 { --x: calc(var(--en) * -.72); --y: calc(var(--boy) * .02); --r: -14deg; }
@@ -112,7 +110,6 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 @keyframes golge { 45% { transform: scale(.7); opacity: .6; } }
 @keyframes selam { 30% { transform: rotate(-1.6deg); } 70% { transform: rotate(1.6deg) scale(1.005, .99); } }
 @keyframes suzul { 50% { transform: translateY(-7px); } }
-@keyframes damla { from { transform: translateY(-80px); opacity: 1; } to { transform: none; opacity: 1; } }
 @keyframes dalga { 50% { transform: perspective(800px) rotateY(7deg) skewY(1deg); } }
 
 /* Seçilen dersin bilgisi */

@@ -82,7 +82,7 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .aktif.arkali .alan span { transform: translateX(calc(var(--bay) * -.24)); }
 .aktif .arka { opacity: 1; transition-duration: .01s; animation: dalga 4s 1.4s infinite ease-in-out; }
 .aktif .kil path { stroke-dashoffset: 0; transition: stroke-dashoffset .34s calc(.16s + var(--n) * .3s + var(--k)) cubic-bezier(.5, 0, .3, 1); }
-.aktif .yazi path { stroke-dashoffset: 0; transition: stroke-dashoffset .24s calc(1.35s + var(--s) * .13s) ease-in-out; }
+.aktif .yazi path { stroke-dashoffset: 0; transition: stroke-dashoffset .26s calc(.28s + var(--s) * .04s) ease-in-out; } /* her satır kendi darbesiyle yazılır, son darbeyle biter */
 .aktif .esya { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg)); transition: transform .55s calc(.3s + var(--i) * .06s) cubic-bezier(.3, 1.6, .5, 1), opacity .15s calc(.3s + var(--i) * .06s); }
 .aktif .esya > * { animation: suzul 3s calc(var(--i) * -.6s) infinite ease-in-out; }
 .e0 { --x: calc(var(--en) * -.72); --y: calc(var(--boy) * .02); --r: -14deg; }

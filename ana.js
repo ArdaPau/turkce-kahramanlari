@@ -51,7 +51,7 @@ const TOZ = Array.from({ length: 260 }, (_, i) => {
 const tahta = no => arkaCiz(no, "Üzerinde 7 × 8 = 56, üçgen, yarım pasta ve yıldız çizili matematik tahtası",
   `<path fill="#24503d" d="M0 0h176v100H0z"/><g fill="none" stroke="#fff" stroke-linecap="round" opacity=".07"><path stroke-width="9" d="M20 24Q80 12 150 26M96 74Q130 62 160 72"/><path stroke-width="5" d="M30 60Q100 44 158 54M60 88Q110 80 146 88"/></g>`,
   `<g class="kil" stroke="#b57a45" stroke-width="7">${DARBELER}</g>`,
-  `<g class="yazi">${YAZI.map((d, s) => `<path pathLength="1" style="--s:${s}" d="${d}"/>`).join("")}</g><path class="toz" d="${TOZ}"/>`);
+  `<g class="yazi">${YAZI.map((d, s) => `<path pathLength="1" style="--s:${s}" d="${d}"/>`).join("")}</g><path class="toz" mask="url(#firca${no})" d="${TOZ}"/>`);
 
 const ESYA = {
   kalem: `<svg viewBox="0 0 40 120"><path fill="#ff9aa2" d="M8 14Q8 4 20 4t12 10v8H8z"/><path fill="#cfd8e3" d="M8 22h24v9H8z"/><path fill="#ffc83d" d="M8 31h24v57H8z"/><path fill="#eba91c" d="M24 31h8v57h-8z"/><path fill="#fbe3c4" d="M8 88h24L20 116z"/><path fill="#1c2b50" d="M15.700 106h8.600L20 116z"/></svg>`,

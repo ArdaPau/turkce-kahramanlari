@@ -22,15 +22,44 @@ function darbe(n) {
     return `<path pathLength="1" style="--n:${n};--k:${(oynat(9) / 120).toFixed(3)}s" d="M${x1.toFixed(1)} ${(y + egim).toFixed(1)}Q88 ${(y - 5).toFixed(1)} ${x2.toFixed(1)} ${(y - egim).toFixed(1)}"/>`;
   }).join("");
 }
-const bayrak = no => `<svg class="bayrak" viewBox="0 0 176 100" role="img" aria-label="Türk bayrağı">
-  <mask id="firca${no}" maskUnits="userSpaceOnUse" x="0" y="0" width="176" height="100"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">${[0, 1, 2].map(darbe).join("")}</g></mask>
-  <g mask="url(#firca${no})"><path fill="#e30a17" d="M0 0h176v100H0z"/>
-  <g transform="translate(62)"><circle cx="50" cy="50" r="25" fill="#fff"/><circle cx="56.25" cy="50" r="20" fill="#e30a17"/><polygon fill="#fff" points="${yildiz(82.08, 50, 12.5)}"/></g></g></svg>`;
+const DARBELER = [0, 1, 2].map(darbe).join("");
+// Bayrak ve tahta aynı darbelerle açılır. "alt" darbelerin altında, "ust" maskenin üstünde kalan çizimdir.
+const arkaCiz = (no, etiket, ic, alt = "", ust = "") => `<svg class="arka" viewBox="0 0 176 100" role="img" aria-label="${etiket}">
+  <mask id="firca${no}" maskUnits="userSpaceOnUse" x="0" y="0" width="176" height="100"><g class="kil" stroke="#fff" stroke-width="2.5">${DARBELER}</g></mask>
+  ${alt}<g mask="url(#firca${no})">${ic}</g>${ust}</svg>`;
+
+const bayrak = no => arkaCiz(no, "Türk bayrağı", `<path fill="#e30a17" d="M0 0h176v100H0z"/>
+  <g transform="translate(62)"><circle cx="50" cy="50" r="25" fill="#fff"/><circle cx="56.25" cy="50" r="20" fill="#e30a17"/><polygon fill="#fff" points="${yildiz(82.08, 50, 12.5)}"/></g>`);
+
+// Tebeşirle yazılanlar, çizilme sırasıyla. Karakterin sağında, x = 90-160 arasında kalmalı.
+const YAZI = [
+  "M90 15H98L93 31", "M102 20L108 27", "M108 20L102 27", // 7 ×
+  "M117 22.500C112 21 112 14.5 117 14.500S122 21 117 22.5 111.5 31 117 31 122 24 117 22.5", // 8
+  "M126 21H133", "M126 26H133", // =
+  "M146 15H139L138.5 22C143 20 146.5 22 146.5 25.500S142 32 138 29.5", // 5
+  "M157 15C151 17 149.5 22 150 27 151 32 158 32 158 26.500S151.5 21.5 150 26", // 6
+  "M103 43L91 64H115.500Z", // üçgen
+  "M133 43.500A10.5 10.5 0 1 0 133 64.5 10.5 10.5 0 1 0 133 43.5", "M133 43.500V64.5", // pasta
+  "M131 46L125 52M131 51L123.5 58.500M131 56L126 61M131 61L129 63", // boyalı yarısı
+  "M150 45.500L152.5 43V51.5", "M147.5 54.500H157.5", "M149.5 59.500C150 56.5 155.5 57 155 60.500L149.5 66H156", // 1/2
+  `M${yildiz(126, 80, 8).replaceAll(" ", "L")}Z`
+];
+const TOZ = Array.from({ length: 260 }, (_, i) => {
+  const r = k => Math.abs(Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1;
+  return `M${(88 + r(1) * 74).toFixed(1)} ${(10 + r(2) * 80).toFixed(1)}l${(.3 + r(3) * .9).toFixed(1)} -.4`;
+}).join("");
+const tahta = no => arkaCiz(no, "Üzerinde 7 × 8 = 56, üçgen, yarım pasta ve yıldız çizili matematik tahtası",
+  `<path fill="#24503d" d="M0 0h176v100H0z"/><g fill="none" stroke="#fff" stroke-linecap="round" opacity=".07"><path stroke-width="9" d="M20 24Q80 12 150 26M96 74Q130 62 160 72"/><path stroke-width="5" d="M30 60Q100 44 158 54M60 88Q110 80 146 88"/></g>`,
+  `<g class="kil" stroke="#b57a45" stroke-width="7">${DARBELER}</g>`,
+  `<g class="yazi">${YAZI.map((d, s) => `<path pathLength="1" style="--s:${s}" d="${d}"/>`).join("")}</g><path class="toz" d="${TOZ}"/>`);
 
 const ESYA = {
   kalem: `<svg viewBox="0 0 40 120"><path fill="#ff9aa2" d="M8 14Q8 4 20 4t12 10v8H8z"/><path fill="#cfd8e3" d="M8 22h24v9H8z"/><path fill="#ffc83d" d="M8 31h24v57H8z"/><path fill="#eba91c" d="M24 31h8v57h-8z"/><path fill="#fbe3c4" d="M8 88h24L20 116z"/><path fill="#1c2b50" d="M15.700 106h8.600L20 116z"/></svg>`,
   kagit: `<svg viewBox="0 0 90 112"><path fill="#fff" d="M6 4h58l20 20v84H6z"/><path fill="#d5dfea" d="M64 4v20h20z"/><path stroke="#9fb4cc" stroke-width="5" stroke-linecap="round" d="M20 42h48M20 58h40M20 74h48M20 90h28"/></svg>`,
-  hokka: `<svg viewBox="0 0 110 130"><path fill="#fff" d="M52 82Q50 30 98 4 104 50 62 84z"/><path stroke="#b9c8da" stroke-width="3" fill="none" d="M54 92Q64 46 94 12"/><path fill="#2f4a86" d="M20 88h64q12 34-6 38H26Q8 122 20 88z"/><path fill="#1c2b50" d="M28 76h48v14H28z"/></svg>`
+  hokka: `<svg viewBox="0 0 110 130"><path fill="#fff" d="M52 82Q50 30 98 4 104 50 62 84z"/><path stroke="#b9c8da" stroke-width="3" fill="none" d="M54 92Q64 46 94 12"/><path fill="#2f4a86" d="M20 88h64q12 34-6 38H26Q8 122 20 88z"/><path fill="#1c2b50" d="M28 76h48v14H28z"/></svg>`,
+  tebesir: `<svg viewBox="0 0 40 120"><path fill="#fff" d="M9 12Q9 4 20 4t11 8v50H9z"/><path fill="#d5dfea" d="M24 4.600Q31 6 31 12v50h-7z"/><path fill="#5bb8e8" d="M6 56h28v58H6z"/><path fill="#3f9fd0" d="M25 56h9v58h-9z"/><path fill="#fff" d="M6 68h28v7H6z"/></svg>`,
+  cetvel: `<svg viewBox="0 0 44 120"><path fill="#ffc83d" d="M6 4h32v112H6z"/><path fill="#eba91c" d="M31 4h7v112h-7z"/><path stroke="#1c2b50" stroke-width="3.5" stroke-linecap="round" d="M8 16h14M8 27h8M8 38h14M8 49h8M8 60h14M8 71h8M8 82h14M8 93h8M8 104h14"/></svg>`,
+  gonye: `<svg viewBox="0 0 110 120"><path fill="#ff9aa2" fill-rule="evenodd" d="M8 6L104 114H8zM30 62V92H57z"/><path fill="#e8737e" d="M8 104h87l9 10H8z"/><path stroke="#1c2b50" stroke-width="3.5" stroke-linecap="round" d="M11 40h7M11 54h7M11 68h7M11 82h7"/></svg>`
 };
 
 const golge = d => `<svg class="durus" viewBox="0 0 530 822" aria-hidden="true">
@@ -42,8 +71,8 @@ const golge = d => `<svg class="durus" viewBox="0 0 530 822" aria-hidden="true">
 
 const liste = document.getElementById("dersler");
 liste.innerHTML = DERSLER.map((d, no) => {
-  return `<li class="ders${d.bayrak ? " bayrakli" : ""}${d.sayfa ? " acik" : ""}" style="--renk:${d.renk};--no:${no}">
-    ${d.bayrak ? bayrak(no) : ""}
+  return `<li class="ders${d.bayrak || d.tahta ? " arkali" : ""}${d.sayfa ? " acik" : ""}" style="--renk:${d.renk};--no:${no}">
+    ${d.bayrak ? bayrak(no) : d.tahta ? tahta(no) : ""}
     ${d.esyalar.map((e, i) => `<span class="esya e${i}" style="--i:${i}" aria-hidden="true">${ESYA[e] || `<b>${e}</b>`}</span>`).join("")}
     <div class="figur"><div class="govde">
       ${d.resim ? `<img class="durus" src="${d.resim}" alt=""><img class="durus poz" src="${d.sahneResmi || d.resim}" alt="">` : golge(d)}

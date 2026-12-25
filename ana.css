@@ -58,9 +58,12 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .durus text { fill: #ffffffd9; font-weight: 800; text-anchor: middle; }
 .poz { opacity: 0; }
 
-/* Bayrak: maskedeki kıllar sırayla çizilir. Seçim bitince önce solar, sonra başa sarılır. */
-.bayrak { position: absolute; z-index: 1; top: .5rem; left: 50%; width: var(--bay); translate: -50% 0; opacity: 0; transition: opacity .2s; }
-.bayrak mask path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 0s .2s; }
+/* Bayrak ve tahta: maskedeki kıllar sırayla çizilir. Seçim bitince önce solar, sonra başa sarılır. */
+.arka { position: absolute; z-index: 1; top: .5rem; left: 50%; width: var(--bay); translate: -50% 0; opacity: 0; transition: opacity .2s; }
+.kil { fill: none; stroke-linecap: round; }
+.kil path, .yazi path { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-dashoffset 0s .2s; }
+.yazi { fill: none; stroke: #f6f7ee; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.toz { fill: none; stroke: #24503d; stroke-width: .45; stroke-linecap: round; } /* yazıyı tebeşir gibi pürüzlü gösterir */
 .esya { position: absolute; z-index: 3; left: 50%; top: 1.8rem; width: calc(var(--boy) * .13); translate: -50% 0; opacity: 0; transform: translate(0, calc(var(--boy) * .5)) scale(.2); transition: transform .25s, opacity .2s; }
 .esya svg { display: block; width: 100%; height: calc(var(--boy) * .19); }
 .esya b { display: block; font-size: calc(var(--boy) * .16); line-height: 1; font-weight: 800; text-align: center; color: color-mix(in srgb, var(--renk) 75%, var(--lacivert)); }
@@ -75,10 +78,11 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .aktif .durus:not(.poz, :only-child) { opacity: 0; }
 .aktif.acik .alan span { background: var(--renk); color: #fff; }
 .aktif.acik .alan small { color: #fff; }
-.aktif.bayrakli .figur { transform: translateX(calc(var(--bay) * -.24)) scale(1.07); }
-.aktif.bayrakli .alan span { transform: translateX(calc(var(--bay) * -.24)); }
-.aktif .bayrak { opacity: 1; transition-duration: .01s; animation: dalga 4s 1.4s infinite ease-in-out; }
-.aktif .bayrak mask path { stroke-dashoffset: 0; transition: stroke-dashoffset .34s calc(.16s + var(--n) * .3s + var(--k)) cubic-bezier(.5, 0, .3, 1); }
+.aktif.arkali .figur { transform: translateX(calc(var(--bay) * -.24)) scale(1.07); }
+.aktif.arkali .alan span { transform: translateX(calc(var(--bay) * -.24)); }
+.aktif .arka { opacity: 1; transition-duration: .01s; animation: dalga 4s 1.4s infinite ease-in-out; }
+.aktif .kil path { stroke-dashoffset: 0; transition: stroke-dashoffset .34s calc(.16s + var(--n) * .3s + var(--k)) cubic-bezier(.5, 0, .3, 1); }
+.aktif .yazi path { stroke-dashoffset: 0; transition: stroke-dashoffset .24s calc(1.35s + var(--s) * .13s) ease-in-out; }
 .aktif .esya { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg)); transition: transform .55s calc(.3s + var(--i) * .06s) cubic-bezier(.3, 1.6, .5, 1), opacity .15s calc(.3s + var(--i) * .06s); }
 .aktif .esya > * { animation: suzul 3s calc(var(--i) * -.6s) infinite ease-in-out; }
 .e0 { --x: calc(var(--en) * -.72); --y: calc(var(--boy) * .02); --r: -14deg; }
@@ -87,12 +91,12 @@ header p { margin-top: .3rem; font-size: clamp(1.05rem, 1.6vw, 1.35rem); overflo
 .e3 { --x: calc(var(--en) * .8); --y: calc(var(--boy) * .4); --r: -10deg; }
 .e4 { --x: calc(var(--en) * -.68); --y: calc(var(--boy) * .7); --r: -8deg; }
 .e5 { --x: calc(var(--en) * .68); --y: calc(var(--boy) * .72); --r: 14deg; }
-/* Bayraklı derste eşyalar bayrağın altında, karakterin yanında durur. */
-.bayrakli .esya { --y: calc(var(--boy) * .9); }
-.bayrakli .e0 { --x: calc(var(--bay) * .1); --r: 14deg; }
-.bayrakli .e1 { --x: calc(var(--bay) * .23); --r: -8deg; }
-.bayrakli .e2 { --x: calc(var(--bay) * .37); --r: 4deg; }
-.bayrakli :is(.e3, .e4, .e5) { display: none; }
+/* Bayraklı ve tahtalı derste eşyalar arkadaki çizimin altında, karakterin yanında durur. */
+.arkali .esya { --y: calc(var(--boy) * .9); }
+.arkali .e0 { --x: calc(var(--bay) * .1); --r: 14deg; }
+.arkali .e1 { --x: calc(var(--bay) * .23); --r: -8deg; }
+.arkali .e2 { --x: calc(var(--bay) * .37); --r: 4deg; }
+.arkali :is(.e3, .e4, .e5) { display: none; }
 
 @keyframes gel { from { translate: 0 40%; opacity: 0; } }
 @keyframes nefes { 50% { transform: scale(1.008, .985); } }

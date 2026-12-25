@@ -8,7 +8,7 @@
 //   odev       : true ise ödev verilmiştir, tabelada "Ödevin var" yazar
 //   ilerleme   : kayıtlı ilerlemeyi veren işlev: { biten, toplam }. Yazılmazsa yalnızca "Başla" görünür
 //   bayrak     : true ise karakterin arkasına üç fırça darbesiyle Türk bayrağı çizilir
-//   tahta      : true ise bayrak yerine aynı darbelerle yeşil matematik tahtası çizilir, üstüne tebeşirle yazılır
+//   tahta      : true ise bayrak yerine mürekkep gibi yayılan yeşil matematik tahtası çıkar
 //   esyalar    : karakterin yanında beliren en çok 6 şey (bayraklı veya tahtalı derste 3). "kalem", "kagit", "hokka", "tebesir", "cetvel", "gonye" veya herhangi bir harf
 // Resim yoksa ders renginde bir gölge karakter gösterilir.
 const DERSLER = [
